@@ -1,0 +1,12 @@
+services:
+  ollama:
+    image: ollama/ollama:0.40.23
+    container_name: agent-bench-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

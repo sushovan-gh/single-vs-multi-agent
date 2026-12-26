@@ -1,0 +1,11 @@
+Why Local LLM Decode Is Memory-Bandwidth Bound
+
+LLM inference splits into two mechanically different phases: prompt processing ("prefill") and token-by-token generation ("decode"). During prefill, all input prompt tokens are multiplied against weight matrices in parallel as large matrix-matrix operations (GEMM), making prefill compute-bound (FLOPS-limited).
+
+During single-user autoregressive decode, however, the model generates one token at a time using matrix-vector multiplications (GEMV). Generating a single output token requires streaming almost every model weight from main memory (system RAM on CPU, or GDDR6X/HBM VRAM on GPU) into compute registers once. Arithmetic intensity is tiny, so the hardware spends most of its time waiting on memory bandwidth rather than compute cores.
+
+A simple roofline formula predicts decode speed accurately: theoretical max tokens/sec roughly equals effective memory bandwidth divided by model size in bytes. A 7B model in FP16 occupies ~14 GB; on a dual-channel DDR4 desktop with 45 GB/s usable bandwidth, FP16 decode cannot exceed ~3 tokens/sec regardless of CPU core count. Shrinking weights via 4-bit quantization to ~4.7 GB immediately lifts that bandwidth ceiling to ~9–10 tokens/sec on CPU, and to 100+ tokens/sec on an RTX 4090 (1,008 GB/s VRAM bandwidth).
+
+Unified-memory architectures (such as Apple Silicon M-series Max/Ultra chips offering 400 to 800 GB/s of shared memory bandwidth across 64 to 192 GB of RAM) occupy a unique middle ground between x86 CPUs and discrete NVIDIA GPUs: they decode large 32B–70B quantized models at usable interactive speeds (10 to 30 tokens/sec) without discrete VRAM limits, though their lower matrix FLOPS make long-context prefill noticeably slower than high-end discrete GPUs.
+
+On x86 servers, NUMA topology and thread-pinning also matter: spreading an Ollama or llama.cpp process across two CPU sockets introduces cross-socket interconnect latency that can actually slow decode down compared with pinning threads to physical cores within a single NUMA node and avoiding hyperthread contention.

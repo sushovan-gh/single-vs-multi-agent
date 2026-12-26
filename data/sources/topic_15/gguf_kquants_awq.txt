@@ -1,0 +1,11 @@
+Post-Training Quantization: GGUF K-Quants, GPTQ, and AWQ
+
+Post-training quantization (PTQ) compresses pre-trained FP16/BF16 weights into 8-bit, 4-bit, or lower-bit integers without expensive full retraining. Two ecosystems dominate local deployment: llama.cpp / Ollama's GGUF K-quants (optimized for CPU, Apple Silicon, and hybrid GPU offload) and GPU-native schemes like GPTQ and Activation-Aware Weight Quantization (AWQ).
+
+Naive uniform 4-bit quantization suffers from weight outliers that distort scaling factors across entire tensors. GGUF K-quants (such as Q4_K_M and Q5_K_M) divide weights into small blocks (32 to 256 weights) with per-block double-quantized scales and keep sensitive attention/output layers at higher 6-bit precision ("mixed precision"). Q8_0 preserves near-lossless FP16 quality at half the memory (~8.1 GB for a 7B model), while Q4_K_M (~4.7 GB) has emerged as the de facto sweet spot for local serving.
+
+AWQ improves GPU 4-bit accuracy further by observing that roughly 1 percent of weight channels carry disproportionately large activation magnitudes; scaling those salient channels before quantization preserves accuracy without needing mixed-precision hardware kernels. Quantization-Aware Training (QAT) can recover even more accuracy at 2-to-4 bits, but requires heavy training compute unavailable to most end users.
+
+Importance-matrix quantization (`imatrix` in llama.cpp) has significantly improved sub-4-bit GGUF quality by running a small calibration dataset through the FP16 model to measure which weights contribute most to layer outputs, then allocating quantization error budget away from those sensitive weights. Even so, Q4_K_M and Q5_K_M remain the safest defaults for tool-calling and RAG pipelines where structural reliability outweighs saving another 1 GB of RAM.
+
+When serving on NVIDIA GPUs with vLLM or TensorRT-LLM, FP8 quantization (on Hopper/Ada architectures) and AWQ INT4 kernels enable hardware-accelerated dequantization fused directly into matrix-multiplication kernels, unlocking high batched throughput that pure CPU-oriented GGUF layouts cannot match at high concurrency.

@@ -1,0 +1,11 @@
+Firecracker MicroVMs: Hardware-Virtualized Isolation at Container Speed
+
+Developed by AWS for Lambda and Fargate (and used alongside Kata Containers in Kubernetes), Firecracker takes the opposite approach from gVisor: instead of emulating Linux in user space, it uses Linux KVM hardware virtualization (Intel VT-x / AMD-V) to run each workload inside a minimal microVM with its own dedicated guest Linux kernel.
+
+Traditional QEMU virtual machines carried legacy PCI, BIOS, and emulated device models that slowed boot times to seconds and consumed tens of megabytes of RAM overhead. Firecracker strips the virtual machine monitor (VMM) down to a minimal Rust binary exposing only five virtio devices (network, block, vsock, serial, and balloon). As a result, a Firecracker microVM boots to user space in roughly 125 milliseconds, adds only about 5 MB of memory overhead per VM, and supports thousands of microVMs per bare-metal host.
+
+Because guest code runs natively via hardware virtualization, compute and syscall overhead stay close to native (~2 to 8 percent depending on virtio I/O). The operational constraints are hardware requirements—Firecracker needs bare-metal servers or cloud instances supporting nested KVM virtualization—and slightly more complex networking, snapshot management, and guest-kernel patching than standard containers.
+
+Snapshot-and-restore capabilities make Firecracker particularly compelling for bursty serverless and sandboxed agent workloads. By pre-booting a microVM with the language runtime and libraries already initialized, saving its memory and CPU state to disk, and restoring on demand with copy-on-write page faulting, platforms can launch isolated hardware-virtualized sandboxes in 10 to 30 milliseconds rather than waiting for a full Linux boot.
+
+Choosing between standard hardened containers, gVisor, and Firecracker is therefore a threat-model decision: trusted internal microservices rarely need microVM overhead beyond seccomp + non-root + eBPF monitoring, whereas executing arbitrary third-party or LLM-generated code justifies Firecracker (on bare metal/KVM) or gVisor (on nested cloud VMs).

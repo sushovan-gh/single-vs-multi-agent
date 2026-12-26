@@ -1,0 +1,11 @@
+Techno-Economic Cost Curves and Titer Targets
+
+Early pilot runs of precision-fermented dairy proteins cost well over $100 per kilogram—fine for pharmaceutical enzymes, but unworkable for grocery food ingredients where commodity whey protein isolate sells for $5 to $10 per kilogram. Techno-economic models identify three dominant levers driving unit cost down: protein titer (grams of protein per liter of broth), fermentation run time, and downstream purification yield.
+
+At demonstration scale (10,000 to 50,000 L tanks) with titers of 10 to 20 g/L, current production costs typically sit between $15 and $30 per kilogram. Reaching cost parity with conventional dairy proteins ($7 to $10/kg) requires engineered microbial strains achieving 40 to 60 g/L titers in under 100 hours at 100,000-to-500,000-liter commercial fermenter scale.
+
+Downstream processing—microfiltration, ultrafiltration, diafiltration, and spray drying—often accounts for 40 to 55 percent of total manufacturing cost. Simplifying food-grade purity standards (avoiding pharma-grade chromatography columns) and switching to continuous fermentation modes are active engineering priorities to shave another 20 to 30 percent off unit economics.
+
+Capital depreciation of stainless-steel fermentation plants is a major fixed-cost component alongside variable sugar and energy inputs. Running a facility at 50 percent utilization doubles per-kilogram depreciation, making high batch turnaround speed, minimal clean-in-place (CIP) downtime, and year-round off-take contracts essential for hitting $10/kg targets.
+
+Food-grade contract pricing also benefits from co-product valorization: spent yeast or fungal biomass filtered out after protein secretion is itself rich in protein, B vitamins, and beta-glucans, and can be sold into pet food, aquaculture feed, or savory food seasonings rather than paid for as wastewater disposal.

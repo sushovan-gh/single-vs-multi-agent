@@ -1,0 +1,11 @@
+Autonomous Freight: Yard Tractors vs Hub-to-Hub Highway Trucking
+
+Outside warehouse walls, autonomous freight has bifurcated into two distinct timelines: private distribution yards and public interstate highways.
+
+Autonomous yard tractors ("hostlers") move trailers between loading docks and parking stalls inside fenced, private logistics facilities at speeds under 25 km/h. Because yards have no pedestrians from the general public, simpler traffic rules, and high driver turnover, commercial yard autonomy is already operating in multi-site deployments with clear safety cases.
+
+Public-road autonomous Class 8 semi-trucks face vastly higher stakes: an 80,000-pound truck traveling at 105 km/h needs 150 to 200 meters of stopping distance, demanding long-range LiDAR, imaging radar, and cameras capable of spotting tire debris or stopped vehicles 300+ meters ahead. Leading operators focus on "transfer hub" models along dry Sunbelt interstate corridors (such as Dallas–Houston and Phoenix–El Paso): human drivers handle complex urban streets to highway-edge hubs, while driverless trucks run middle-mile interstate legs. Heavy snow, construction-zone hand gestures, and tire blowouts remain tough edge cases that slow nationwide expansion.
+
+Economics for autonomous highway trucking hinge on utilization and fuel savings rather than driver wages alone. Federal Hours-of-Service (HOS) regulations limit human truckers to 11 driving hours per day, leaving expensive $180,000 tractors parked half the time; an autonomous truck operating 20+ hours per day doubles asset utilization and cuts transit times on coast-to-coast lanes nearly in half, while smooth AI speed profiles trim diesel consumption by 5 to 10 percent.
+
+Regulatory and insurance frameworks are still evolving. While states like Texas, Arizona, and New Mexico permit driverless commercial freight operations, federal rules around roadside warning-triangle placement during breakdowns, remote-assistance liability, and cross-state inspection protocols remain active policy hurdles.

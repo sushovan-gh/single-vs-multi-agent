@@ -1,0 +1,11 @@
+Rural Broadband Economics: LEO Satellites vs Terrestrial Fiber
+
+LEO constellations shine in low-density rural areas where trenching terrestrial fiber costs $25,000 to $80,000 per mile and serves fewer than 2 to 5 households per square kilometer. Deploying a LEO terminal takes 15 minutes with zero road excavation, making it the fastest way to close acute rural connectivity gaps and restore communications after hurricanes or wildfires.
+
+However, LEO is not a universal replacement for fiber. Each satellite beam shares a fixed radio-spectrum capacity pool (typically a few gigabits per second per cell) across all users underneath it. In suburban or urban areas with high subscriber density, shared beam capacity saturates quickly, driving peak-hour congestion and forcing operators to impose waitlists or priority data tiers. Fiber, by contrast, offers symmetric multi-gigabit capacity that scales cheaply with density and lasts 30+ years.
+
+Affordability also constrains global adoption. Standard residential LEO plans ($50 to $120 per month plus $300 to $600 upfront hardware) remain out of reach for low-income rural households in developing nations unless paired with community Wi-Fi backhaul, cellular tower backhaul, or targeted government broadband subsidies.
+
+Public broadband programs (such as the U.S. BEAD program and European rural-connectivity funds) increasingly treat LEO satellite service as the pragmatic "extremely high-cost location" tier—covering the remotest 3 to 5 percent of ranches, islands, and mountain homes where fiber trenching would exceed $50,000 per household—while reserving public infrastructure grants for 30-year fiber assets in towns and corridors with higher density.
+
+In enterprise segments—maritime shipping, commercial airlines, offshore energy rigs, and disaster-response agencies—LEO's willingness-to-pay is dramatically higher than residential broadband, generating high-margin revenue that helps subsidize global constellation replenishment costs.

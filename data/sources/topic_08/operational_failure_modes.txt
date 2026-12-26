@@ -1,0 +1,11 @@
+Real-World Operational Failure Modes in Consensus Clusters
+
+Production consensus outages rarely stem from mathematical flaws in Raft or Paxos; they stem from partial failures that violate clean crash-stop assumptions.
+
+Asymmetric network partitions ("gray failures") are a classic culprit. Suppose Node A can still receive packets from the cluster but its outbound packets are dropped, or a single misconfigured switch isolates one follower. Without the Pre-Vote extension, an isolated follower repeatedly increments its term and triggers disruptive elections the moment connectivity flickers, knocking a healthy leader offline. Nearly all mature Raft implementations now enable Pre-Vote and CheckQuorum by default.
+
+Slow disks ("fsync stalls") represent a second major hazard. Because consensus nodes must fsync WAL writes before acknowledging AppendEntries, a degraded SSD or noisy-neighbor cloud volume causing 500 ms disk stalls can trigger election timeouts across the cluster, inducing cascading leader churn. Finally, cluster membership changes—replacing failed nodes—historically caused split-brain bugs when operators added two nodes simultaneously instead of stepping through single-server changes or joint consensus. Running dedicated low-latency NVMe disks for WAL logs and automating safe one-at-a-time membership transitions are standard production defenses.
+
+Testing consensus clusters requires deliberate chaos engineering rather than unit tests alone. Tools like Jepsen and deterministic simulation testing (pioneered by FoundationDB and adopted in TigerBeetle and Antithesis) inject packet drops, asymmetric partitions, clock skew, fsync corruption, and process pauses (SIGSTOP) to expose bugs that never appear on healthy developer laptops.
+
+Finally, capacity discipline is essential: etcd and similar consensus stores explicitly warn operators never to run consensus nodes on shared, burstable cloud disks or co-locate them with memory-hungry batch jobs. Monitoring WAL fsync p99 latency (keeping it under 10–25 ms), leader-election counts per hour, and Raft proposal queue depth gives early warning before a slow disk snowballs into a full cluster outage.

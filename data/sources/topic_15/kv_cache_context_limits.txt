@@ -1,0 +1,11 @@
+KV-Cache Growth, GQA, and Long-Context Memory Pressure
+
+Model weights are only half of the memory equation during long-context or multi-user inference. To avoid recomputing attention over all prior tokens at every decode step, inference engines cache Key and Value tensors (the KV-cache) for every layer and token in the active context window.
+
+In older Multi-Head Attention (MHA) architectures, a 7B model at 32k context in FP16 could consume over 16 GB of KV-cache for a single request—exceeding the weights themselves. Modern open-weight models such as Llama 3.1 8B and Qwen2.5 7B use Grouped-Query Attention (GQA), sharing Key/Value heads across multiple Query heads to shrink KV-cache footprint by 4x to 8x (roughly 56 to 128 KB per token in FP16, or ~1.8 to 4 GB at 32k context).
+
+Even with GQA, serving 25 to 50 concurrent users multiplies KV-cache linearly, rapidly exhausting 16 to 24 GB of GPU VRAM or host RAM. Production engines combine PagedAttention (eliminating contiguous memory fragmentation), prefix caching (reusing shared system prompts), and 8-bit or 4-bit KV-cache quantization (q8_0 / q4_0) to fit more concurrent requests at minimal quality loss.
+
+Long-context local inference also hits a prefill latency wall on CPU-only hardware. Processing a 16,000-token prompt on an 8-core CPU can take 60 to 180 seconds before the very first output token appears (TTFT), even if decode runs at 8 tokens/sec afterward. Keeping `num_ctx` sized to actual workload needs (for example, 4096 to 8192 tokens instead of blindly allocating 32,768) saves gigabytes of RAM and avoids unnecessary KV-cache allocation overhead.
+
+Techniques like FlashAttention reduce peak attention memory from quadratic O(N^2) to linear O(N) in sequence length, making long-context serving feasible without out-of-memory crashes while speeding up prefill by fusing attention tiles inside fast SRAM.

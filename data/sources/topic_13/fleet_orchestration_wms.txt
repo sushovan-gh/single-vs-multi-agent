@@ -1,0 +1,11 @@
+Fleet Orchestration, Deadlocks, and WMS Integration Challenges
+
+Operating 5 robots is a robotics problem; operating 300 robots in a peak-season fulfillment center is a distributed systems and operations-research problem. Multi-agent pathfinding (MAPF) fleet managers must assign tasks, route hundreds of vehicles through narrow aisles without gridlock or livelock, and schedule opportunistic battery charging so fleet capacity does not collapse mid-shift.
+
+Inventory slotting interacts tightly with fleet efficiency. If fast-moving SKUs are clustered in a single aisle, robots queue at the same choke point, cutting effective throughput by 30 to 50 percent. Smart orchestration engines continuously re-slot hot items across distributed zones and pair batch orders so a single robot trip satisfies multiple customer shipments.
+
+In practice, software integration with legacy Warehouse Management Systems (WMS)—many written 15 to 25 years ago—causes more project delays than robot hardware itself. Mismatched inventory state, delayed API webhooks, or unstandardized barcode scans can leave robots waiting idly at pick stations. Interoperability standards such as VDA 5050 and MassRobotics AMR Interop are slowly letting warehouses coordinate mixed-vendor fleets without separate traffic silos.
+
+Digital-twin discrete-event simulation has become standard practice before signing multi-million-dollar AMR contracts. Simulating actual historical order profiles—including single-line vs multi-line order ratios, Black Friday peak spikes, and return-processing flows—reveals whether a proposed robot count and pick-station layout will actually hit target throughput or stall on elevator/conveyor bottlenecks.
+
+Resilient fleet managers also degrade gracefully when Wi-Fi coverage dips in dense steel racking: AMRs carry local obstacle-avoidance autonomy so a temporary network drop pauses task assignment without causing collisions, while private 5G or industrial Wi-Fi 6E deployments eliminate roaming handoff stalls.

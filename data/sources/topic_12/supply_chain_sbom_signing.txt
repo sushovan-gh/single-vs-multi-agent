@@ -1,0 +1,11 @@
+Container Supply-Chain Hardening: Distroless Images, SBOMs, and Signing
+
+Strong runtime sandboxing cannot prevent a compromised application image from exfiltrating secrets or serving malicious responses inside its own permitted boundary. Modern container security therefore pairs runtime isolation with software supply-chain controls.
+
+Base-image minimization is the highest-leverage step: replacing full Ubuntu or Debian images (100+ MB with shells, package managers, and hundreds of CVEs) with minimal Alpine or Google/Chainguard "distroless" images (5 to 25 MB containing only the compiled binary and CA certificates) removes both known vulnerabilities and post-exploitation tools like `curl` or `/bin/sh`.
+
+CI/CD pipelines increasingly generate Software Bills of Materials (SBOMs in SPDX or CycloneDX format) alongside every build, scan layers continuously against vulnerability databases (Trivy or Grype), and cryptographically sign container digests using keyless Sigstore/Cosign workflows tied to OIDC build identities. Kubernetes admission controllers (such as Kyverno or OPA Gatekeeper) then verify signatures at deploy time, blocking unsigned or tampered images from ever starting on production clusters.
+
+Runtime immutability closes the loop between supply-chain verification and production execution. Pinning container images by immutable SHA-256 digest rather than mutable tags like `:latest`, rebuilding base images weekly to pick up OS security patches, and enforcing short-lived OIDC workload identities (instead of baking static cloud credentials into environment variables) prevent both stale vulnerabilities and lateral movement.
+
+Finally, vulnerability fatigue is a real operational challenge: scanning bloated base images produces hundreds of unexploitable CVE alerts that developers ignore. Adopting minimal distroless images with VEX (Vulnerability Exploitability eXchange) filtering cuts alert noise by 80 to 95 percent so teams actually patch the few reachable bugs that matter.

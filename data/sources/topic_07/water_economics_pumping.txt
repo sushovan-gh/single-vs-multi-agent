@@ -1,0 +1,11 @@
+Capital Costs, Delivered Tariffs, and Inland Pumping Economics
+
+Delivered municipal water costs vary widely by energy prices, financing structure, and distance from the coast. Large coastal SWRO plants (>100,000 m3/day) typically deliver water at the plant gate for $0.80 to $1.80 per cubic meter, with low-cost Middle Eastern solar-linked mega-plants occasionally contracting near $0.50 to $0.65/m3, while California plants with strict environmental permitting and higher power rates land near $1.60 to $2.20/m3. Indirect potable reuse plants generally cost $0.50 to $1.10 per cubic meter because of lower energy demand and reuse of existing sewer collection networks.
+
+Geography heavily skews total delivered cost. Pumping desalinated seawater inland and uphill consumes roughly 0.35 to 0.45 kWh per cubic meter for every 100 meters of elevation lift, plus pipeline capital costs. For an inland city 150 kilometers from the coast and 500 meters above sea level, conveyance can add $0.60 to $1.00/m3 and nearly double energy use—making local potable reuse dramatically cheaper than coastal desalination.
+
+Conversely, desalination provides truly "new" climate-independent water independent of watershed rainfall, whereas potable reuse recycles existing urban supply and still loses water to outdoor landscape irrigation and evaporation.
+
+Financing structure significantly affects the sticker price of both desalination and reuse projects. Publicly financed municipal utilities issuing low-interest tax-exempt bonds typically achieve lower per-cubic-meter tariffs than private Build-Own-Operate-Transfer (BOOT) concessions with take-or-pay clauses. However, take-or-pay desalination contracts can backfire financially during wet years: cities must keep paying fixed capital charges for an idle coastal plant even when reservoirs overflow, as occurred in parts of Australia after the Millennium Drought ended.
+
+Comparing options on a full marginal-supply basis—including avoided wastewater ocean-outfall upgrades, lower indoor plumbing scale from softer water, and avoided drought rationing losses—frequently tips the economic balance decisively toward potable reuse in coastal and inland cities alike.

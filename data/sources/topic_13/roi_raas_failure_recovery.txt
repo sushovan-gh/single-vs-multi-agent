@@ -1,0 +1,11 @@
+ROI Economics, Robotics-as-a-Service, and Exception Recovery
+
+Warehouse AMR deployments typically target an 18-to-36-month payback period driven by 2x to 3x pick-rate gains, reduced overtime during Q4 holiday surges, and higher vertical storage density. Because upfront capital costs for a mid-sized G2P installation can reach $2 to $10 million, many logistics operators adopt Robotics-as-a-Service (RaaS) subscriptions—paying monthly per-robot or per-pick fees that convert capex into opex and allow flexing fleet size during seasonal peaks.
+
+Real-world ROI is frequently eroded by "long-tail exceptions." Robots excel at uniform corrugated boxes and standard totes, but struggle with crushed cartons, loose shrink-wrap, spilled liquids, or oddly shaped polybags. When an AMR drops a tote or loses localization in a dusty aisle, throughput in that zone stalls until a human "floor health" associate intervenes.
+
+Facilities that achieve top-quartile ROI invest heavily in upstream packaging standardization, clear floor markings, preventive wheel/sensor cleaning, and fast remote teleoperation or human-in-the-loop recovery workflows so single-robot faults never cascade into facility-wide stoppages.
+
+Metrics discipline separates high-ROI deployments from stalled pilots. Rather than measuring isolated robot travel speed, experienced operations leaders track end-to-end cost per shipped unit, mean time between human interventions (MTBI), and peak-season temporary-labor reduction.
+
+In brownfield e-commerce warehouses with unpredictable SKU mixes and lease horizons under 5 years, modular RaaS AMR fleets consistently beat fixed bolted-down automated storage and retrieval systems (AS/RS) on flexibility and financial risk—because robots can be redeployed to another building if a customer contract moves, whereas fixed steel cranes are sunk capital.

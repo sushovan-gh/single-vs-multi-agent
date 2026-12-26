@@ -1,0 +1,11 @@
+Lighting Physics and Energy Loads in Indoor Vertical Farms
+
+Open-field agriculture receives free sunlight; indoor vertical farms must manufacture every photon electrically. Advances in horticultural light-emitting diodes (LEDs) have lifted photosynthetic photon efficacy from roughly 1.5 micromoles per joule (umol/J) a decade ago to 2.8 to 3.5 umol/J in modern red-blue-white full-spectrum fixtures. Even so, physics imposes a hard floor: producing 1 kilogram of fresh lettuce indoors typically consumes 8 to 14 kWh of electricity across lighting, dehumidification, and climate control.
+
+Because LEDs convert roughly 50 to 60 percent of input electricity into heat and plants transpire nearly all irrigation water as vapor, HVAC and dehumidification systems frequently account for 30 to 40 percent of a facility's total power draw. Combined energy bills routinely represent 25 to 40 percent of operating expenses (OPEX), making vertical farms acutely sensitive to regional industrial electricity tariffs.
+
+Operators mitigate power costs through dynamic dimming—shifting light cycles to overnight off-peak grid hours—and co-locating near hydroelectric, geothermal, or curtailed wind/solar assets. Nevertheless, in regions where electricity costs exceed $0.12 to $0.15 per kWh, energy alone can erode gross margins on commodity salad greens.
+
+Spectrum tuning offers incremental efficiency gains beyond raw fixture efficacy. Plants absorb red (660 nm) and blue (450 nm) wavelengths most efficiently for photosynthesis, while adding targeted far-red and green bands shapes leaf expansion, flavor compounds, and canopy penetration. Precision light recipes can boost basil essential-oil content or lettuce crispness by 10 to 20 percent without raising wattage.
+
+Still, thermal waste recovery remains underexploited in standalone suburban warehouses. Because nearly all electrical input to LEDs ultimately exits the building as low-grade heat, co-locating vertical farms next to district heating loops, residential apartment blocks, or food-processing plants that need warm water can turn a cooling liability into a salable thermal co-product, improving overall facility energy utilization.

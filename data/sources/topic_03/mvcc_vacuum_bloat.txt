@@ -1,0 +1,11 @@
+MVCC, HOT Updates, and Autovacuum on Write-Heavy Tables
+
+PostgreSQL implements Multi-Version Concurrency Control (MVCC) by never overwriting rows in place: every UPDATE writes a new row version (tuple) and marks the previous version as dead, while DELETE marks the row dead without immediately freeing space. Without timely cleanup, dead tuples accumulate into table and index bloat, forcing queries to scan more pages and degrading cache hit ratios.
+
+Heap-Only Tuple (HOT) updates are PostgreSQL's primary defense against index write amplification. When an UPDATE modifies only columns that are NOT referenced by any index—and there is free space on the same 8 KB heap page—PostgreSQL links the old tuple directly to the new tuple inside the page without adding any new index entries. Leaving a 70 to 85 percent table fillfactor on update-heavy tables deliberately reserves per-page headroom so HOT updates succeed far more often.
+
+Autovacuum background workers reclaim dead tuples, update the visibility map (essential for fast Index-Only Scans), and freeze transaction IDs to prevent wraparound. Default autovacuum thresholds (vacuuming when 20 percent of a table changes) are often too slow for multi-hundred-million-row tables; lowering autovacuum_vacuum_scale_factor to 0.01–0.05 per table keeps bloat and latency spikes under control.
+
+Long-running transactions—such as forgotten analytics queries or idle-in-transaction application connections—are a notorious hidden cause of PostgreSQL bloat. Because MVCC must retain every dead tuple that might still be visible to the oldest open transaction snapshot, a single 6-hour reporting query blocks autovacuum from reclaiming dead tuples across the entire database, causing rapid table and index inflation. Setting `idle_in_transaction_session_timeout` and routing heavy analytics to read replicas prevents snapshot holdbacks.
+
+When severe bloat has already occurred, plain `VACUUM` frees space internally for future inserts but does not shrink OS file sizes back to disk, whereas `VACUUM FULL` rewrites the table under an exclusive lock that halts application traffic. Production teams therefore rely on `REINDEX CONCURRENTLY` for bloated indexes and online rewrite tools such as `pg_repack` to reclaim disk space without downtime.

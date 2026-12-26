@@ -1,0 +1,11 @@
+Operating Costs, Spark Spread, and Residential Payback Math
+
+Whether a cold-climate heat pump lowers or raises a homeowner's winter utility bill depends almost entirely on the local "spark spread"—the ratio of residential electricity price to heating fuel price per unit of thermal energy. If electricity costs $0.16/kWh and natural gas costs $0.04/kWh-thermal (roughly $1.20/therm), electricity is 4 times pricier per kWh than gas; a heat pump needs a seasonal COP above 3.6 just to break even on operating cost against a 92-percent-efficient gas furnace.
+
+Consequently, payback math varies sharply by baseline fuel and region. Homes replacing fuel oil, delivered propane, or electric baseboard resistance heating in New England or eastern Canada typically save $800 to $2,000 per year immediately, paying back incremental installation costs ($12,000 to $22,000 turnkey before rebates, or $4,000 to $8,000 incremental over replacing an aging furnace plus central AC) in 3 to 6 years.
+
+By contrast, in regions with very cheap natural gas and high electric tariffs (such as parts of California or the Midwest), switching purely from gas to a heat pump can slightly raise winter bills unless paired with heat-pump-specific winter electric rates, rooftop solar, or weatherization rebates. Crucially, because a heat pump provides both heating and central air conditioning in one machine, its economics look strongest when a homeowner already needs to replace a dying air conditioner.
+
+Policy design strongly influences consumer economics. Targeted winter heat-pump electric rates—which lower per-kWh delivery charges during winter months when distribution wires have spare thermal headroom—directly narrow the spark spread and make heat pumps cost-competitive with natural gas without permanent taxpayer subsidies.
+
+Upfront point-of-sale rebates and low-interest green financing are equally important: because HVAC replacements usually happen abruptly when a furnace or air conditioner dies mid-season, homeowners rarely wait weeks for complex tax-credit paperwork unless contractors can offer immediate, transparent turnkey pricing comparable to fossil-fuel replacements.

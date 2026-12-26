@@ -1,0 +1,11 @@
+Block Range Indexes (BRIN) for Append-Only Tables
+
+Block Range Indexes (BRIN) take a radically different approach from B-trees: instead of storing a pointer for every row, a BRIN index divides the table into contiguous ranges of heap pages (default 128 pages, or 1 MB per range) and stores only summary metadata—typically minimum and maximum values—for each range.
+
+On a 500-million-row telemetry or audit-log table where timestamps correlate tightly with physical insertion order, a B-tree on created_at may exceed 10 GB, whereas a BRIN index on the same column occupies roughly 50 to 100 KB—a space reduction of over 99 percent. Because the entire BRIN index fits effortlessly inside CPU L2/L3 cache and shared buffers, write overhead during high-throughput ingestion is negligible.
+
+During a range query, PostgreSQL checks BRIN summaries and skips all page ranges whose [min, max] bounds cannot match, then performs a bitmap heap scan only on candidate blocks. The critical caveat is physical correlation: if rows are inserted out of order, or if frequent UPDATEs and DELETEs scatter old timestamps across new heap pages, each block range's [min, max] span widens until BRIN can no longer prune pages and degrades toward a full table scan. Tuning pages_per_range (for example, 32 instead of 128) sharpens pruning at a tiny storage cost.
+
+PostgreSQL 14+ enhanced BRIN with `minmax_multi_ops` and `bloom_ops` operator classes, extending BRIN beyond strictly monotonic columns. While classic `minmax_ops` stores a single [min, max] interval per block range, `minmax_multi_ops` stores multiple small sorted intervals per range, allowing BRIN to skip blocks effectively even when occasional out-of-order late-arriving events appear in an append-only stream.
+
+Another operational detail is summarization timing: newly appended heap pages are not automatically summarized into the BRIN index until VACUUM runs or `autosummarize = on` triggers a background summarization pass. For streaming ingestion tables, enabling `autosummarize` ensures recent time windows benefit from BRIN pruning within seconds rather than waiting for full autovacuum cycles.

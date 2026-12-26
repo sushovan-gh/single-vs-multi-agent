@@ -1,0 +1,11 @@
+B-Tree Indexes in PostgreSQL: Strengths and Composite Key Rules
+
+PostgreSQL defaults to Lehman-Yao high-concurrency B-tree indexes because they handle the broadest set of relational operators: equality (=), range comparisons (<, <=, >, >=, BETWEEN), prefix pattern matching (LIKE 'abc%' with C collation), and sorted ORDER BY / MIN / MAX retrieval in O(log N) page reads. Modern PostgreSQL versions (12 through 17) also include B-tree deduplication, which compresses repeated key values into posting lists and shrinks secondary indexes with low-to-medium cardinality by 20 to 60 percent.
+
+Composite B-tree indexes follow the leftmost-prefix rule: an index on (tenant_id, status, created_at) accelerates lookups filtering on tenant_id alone, (tenant_id, status), or all three columns, but rarely helps queries filtering only on created_at. When combining equality and range predicates, placing equality columns first and the range column last minimizes scanned leaf pages.
+
+B-trees have clear limits. Every additional B-tree on a table adds write overhead because INSERTs and non-HOT UPDATEs must modify every index, generating Write-Ahead Log (WAL) traffic and dirtying shared buffers. On billion-row append-only log tables, a single 8-byte timestamp B-tree can consume 20 to 30 GB of disk and evict hot working sets from RAM.
+
+Query-planner interaction is central to getting real value from B-trees. PostgreSQL's cost-based optimizer relies on per-column histograms and most-common-value (MCV) lists collected by ANALYZE to decide between an Index Scan, Bitmap Index Scan, or Sequential Scan. When a predicate matches more than roughly 5 to 15 percent of a table's pages, the planner often prefers a Bitmap Heap Scan (sorting heap page IDs to convert random I/O into sequential I/O) or a plain Sequential Scan.
+
+On high-concurrency workloads, UUIDv4 primary keys can quietly degrade B-tree performance: because random UUIDs insert into arbitrary leaf pages across the entire index, they cause frequent 50/50 page splits, 30 to 40 percent index bloat, and poor buffer-pool locality. Switching to time-ordered UUIDv7 or monotonic BIGINT keys keeps inserts clustered at the rightmost leaf page, cutting WAL volume and keeping hot index pages resident in shared buffers.

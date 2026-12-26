@@ -1,0 +1,11 @@
+Door-to-Door Travel Time and the 3-Hour Competitive Threshold
+
+Raw cruising speed favors aircraft (800 to 850 km/h vs 250 to 320 km/h for HSR), yet travelers experience total door-to-door time rather than airborne time. Major airports are typically located 15 to 40 kilometers outside city centers, requiring 30 to 60 minutes of ground transfer at each end, plus 60 to 90 minutes of check-in, security screening, boarding, and taxiing. A 500-kilometer flight with a 65-minute gate-to-gate block time frequently takes 3.5 to 4.2 hours door-to-door.
+
+High-speed trains terminate at central urban stations connected directly to metro networks, with boarding closing 2 to 10 minutes before departure. Consequently, on corridors between 250 and 700 kilometers where rail journey times sit between 1.5 and 3.0 hours, HSR matches or beats aviation door-to-door while offering continuous mobile connectivity, larger seats, and higher weather reliability.
+
+Beyond 800 to 1,000 kilometers (roughly 4 to 4.5 hours on rail), aviation regains a decisive time advantage unless overnight sleeper services are used. Travel-demand modeling across Europe and East Asia consistently identifies the 3-hour rail mark as the inflection point where business and leisure travelers shift en masse from air to rail.
+
+Reliability and schedule padding also tilt short-haul door-to-door comparisons toward rail. Major hub airports routinely pad published block times by 15 to 25 minutes to absorb runway queues, air-traffic-control ground holds, and de-icing delays, yet still suffer cascading weather cancellations during thunderstorms or fog. Dedicated high-speed rail corridors—such as Japan's Shinkansen (average annual delay under 1 minute per train) and Spain's AVE (90+ percent punctuality)—offer far tighter arrival predictability for time-sensitive business travel.
+
+Intermediate stops represent another structural advantage for HSR. A nonstop flight serves only two endpoint cities, whereas a high-speed rail corridor linking two megacities also connects mid-sized intermediate cities along the route (such as Zaragoza between Madrid and Barcelona, or Nagoya and Kyoto between Tokyo and Osaka), multiplying regional economic accessibility without requiring separate regional airports.

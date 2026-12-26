@@ -1,0 +1,11 @@
+Coefficient of Performance (COP) Across Winter Temperatures
+
+Because heat pumps move thermal energy rather than generating it via combustion, efficiency is measured by Coefficient of Performance (COP)—units of heat delivered per unit of electricity consumed. Electric baseboard resistance heaters have a fixed COP of 1.0, and condensing natural-gas furnaces achieve 0.90 to 0.96 thermal efficiency.
+
+Field monitoring of hundreds of residential ccASHPs in Maine, Vermont, and Norway shows a clear temperature curve: at 8 degrees Celsius (47 F), modern units deliver COPs of 3.5 to 4.5; at minus 8 degrees Celsius (17 F), COPs sit around 2.2 to 2.8; and at minus 15 degrees Celsius (5 F), certified cold-climate units still achieve COPs of 1.7 to 2.2. Because most winter heating hours in northern cities occur between minus 5 and plus 5 degrees Celsius rather than at extreme annual lows, full-season heating COPs typically average 2.5 to 3.5.
+
+Sizing and building envelope quality heavily affect realized COP. Oversized systems short-cycle during mild autumn and spring weather, cutting efficiency, whereas pairing a right-sized heat pump with basic attic air-sealing and insulation lowers peak design load by 20 to 35 percent and allows smaller, quieter equipment.
+
+Cold-climate heat pumps are deployed in two main indoor distribution formats: ducted central systems (connecting to existing furnace air ducts) and ductless mini-split wall/ceiling heads. Ductless mini-splits often achieve 10 to 20 percent higher realized seasonal COP because they eliminate duct air-leakage losses (which average 15 to 25 percent in older unconditioned attics and crawlspaces) and allow room-by-room zoning.
+
+However, ductless heads struggle to push heat into closed bedrooms and bathrooms without multiple indoor units, raising installation costs. Ducted heat pumps—or hybrid air-to-water hydronic heat pumps common in Europe—provide uniform whole-home comfort when existing ductwork or low-temperature radiators are properly sized for the slightly lower supply-air temperatures (35 to 45 C vs 55 to 65 C from a gas furnace).

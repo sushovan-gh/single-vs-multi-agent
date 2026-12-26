@@ -1,0 +1,11 @@
+Incremental Migration Patterns via FFI Boundaries
+
+Engineering organizations that succeed with memory-safe adoption almost never attempt "big bang" rewrites of mature C/C++ systems. Instead, they prioritize attack-surface reduction: replacing network parsers, media decoders, cryptographic routines, and untrusted-input handlers first, while leaving stable internal logic in place.
+
+Interoperability relies on Foreign Function Interface (FFI) bridges. Rust exports and consumes C-ABI symbols directly, and tools such as `bindgen`, `cbindgen`, and `cxx` automate safe bindings between C++ and Rust. Google's Android and Chrome teams, Cloudflare (migrating NGINX modules to Pingora), and the Linux kernel's Rust-for-Linux initiative all follow this boundary-first strategy.
+
+FFI introduces its own engineering friction. Crossing the language boundary prevents certain cross-language inlining optimizations, complicates build systems (integrating Cargo with CMake, Bazel, or Make), and requires careful ownership handoff so neither side double-frees shared buffers. Teams also face dual-toolchain CI maintenance and organizational training costs. Still, empirical security data shows that isolating high-risk parsing boundaries in a memory-safe language captures the majority of security value at a fraction of the cost and schedule risk of a full rewrite.
+
+Successful migration programs measure progress not by "percentage of total lines rewritten," which encourages wasteful churn of stable legacy code, but by "percentage of new code and external-input parsers written in memory-safe languages." Android's multi-year drop in memory-safety CVEs proved that simply stopping the inflow of new unsafe code rapidly bends the vulnerability curve downward because bug density decays sharply in older, battle-tested code.
+
+Tooling for hybrid repositories continues to improve. Google's `crubit` and David Tolnay's `cxx` bridge let C++ and Rust call each other with type-checked boundaries that reject raw pointer misuse at compile time, while WebAssembly (Wasm) sandboxing offers an alternative isolation layer when legacy C libraries cannot be rewritten at all.

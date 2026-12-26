@@ -1,0 +1,11 @@
+gVisor: User-Space Kernel Interception for Stronger Sandboxing
+
+For multi-tenant SaaS platforms or CI runners executing untrusted code, sharing the host kernel directly is often unacceptable. Google's gVisor inserts a memory-safe Go user-space kernel (called Sentry) between the containerized application and the host Linux kernel. Instead of letting application syscalls hit the host directly, gVisor intercepts them (via KVM or systrap) and implements roughly 250+ Linux syscalls in user space, delegating only a tiny, heavily seccomp-filtered set of ~50–70 host syscalls to the underlying OS. File I/O is brokered separately through a sandboxed Gofer process.
+
+This architecture dramatically shrinks the host-kernel attack surface without requiring nested virtualization support on cloud VMs, and integrates directly as an OCI runtime (`runsc`) in Kubernetes via RuntimeClass.
+
+The trade-off is syscall and I/O overhead. Pure CPU-bound workloads (such as numerical computation or JSON parsing) run within 2 to 5 percent of native speed, but syscall-intensive workloads—databases, high-frequency small-file builds, or heavy network proxies—commonly experience 10 to 40 percent latency and throughput penalties compared with native runc containers. Niche Linux syscalls or kernel-module features may also remain unimplemented.
+
+Where gVisor excels in practice is serverless platforms, multi-tenant AI code-execution sandboxes, and untrusted CI/CD build jobs where workloads run on standard cloud virtual machines without bare-metal KVM access. Google Cloud Run and GKE Sandbox run millions of production workloads on gVisor precisely because it provides a memory-safe kernel boundary without demanding bare-metal host instances.
+
+Recent gVisor releases replaced legacy ptrace interception with `systrap`, cutting syscall-interception latency significantly compared with early benchmarks. Still, teams evaluating gVisor should benchmark their exact I/O pattern—especially heavy filesystem metadata operations like `npm install` or `git clone`—because user-space Gofer file brokering remains the primary performance bottleneck.

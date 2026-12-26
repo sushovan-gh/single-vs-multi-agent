@@ -1,0 +1,11 @@
+Public Trust, Regulation, and Drought-Resilience Portfolios
+
+Technical safety rarely guarantees public adoption of potable water reuse. Early proposals in the 1990s and 2000s in San Diego and Toowoomba, Australia were derailed by "toilet-to-tap" media campaigns that triggered visceral public opposition. Subsequent successes in Orange County, Singapore, and El Paso demonstrated that transparent public tours, tasting rooms, independent medical advisory panels, and clear terminology ("purified water" rather than "treated sewage") can build durable public support exceeding 70 to 80 percent.
+
+Regulatory frameworks have matured alongside public outreach. California adopted formal Direct Potable Reuse regulations in late 2023 requiring strict log-reduction targets for viruses (20-log), Giardia (14-log), and Cryptosporidium (15-log), alongside continuous online sensor verification.
+
+Water utilities increasingly treat conservation, stormwater capture, potable reuse, and desalination as a tiered portfolio rather than competing ideologies. Demand management and leak repair are cheapest ($0.10 to $0.40/m3), potable reuse provides the lowest-energy drought-proof supply for both coastal and inland metros, and SWRO serves as the ultimate drought insurance for arid coastal megacities where local watersheds are fully appropriated.
+
+Behavioral communication studies show that explaining the natural water cycle—specifically pointing out that millions of downstream cities along the Mississippi, Rhine, and Colorado rivers already practice unplanned "de facto reuse" by drawing drinking water downstream from upstream cities' treated wastewater outfalls—helps residents appreciate that engineered multi-barrier potable reuse is far more rigorously monitored and purified than unplanned river reuse.
+
+Equally important is framing water investments around economic resilience: semiconductor fabs, data centers, hospitals, and food processors increasingly require guaranteed drought-proof industrial water supplies, often funding purple-pipe non-potable or ultra-pure recycled water infrastructure directly alongside municipal utilities.

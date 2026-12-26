@@ -1,0 +1,11 @@
+Garbage-Collected Systems Languages: Go and Java in Infrastructure
+
+Not every systems service requires manual memory management or Rust's borrow checker. Go and modern Java (with ZGC and Shenandoah low-pause collectors) power huge swaths of cloud infrastructure—including Kubernetes, Docker, Prometheus, Kafka, and Elasticsearch—while providing full memory safety out of the box.
+
+Go's chief engineering advantage is velocity: its minimal language specification, fast sub-second incremental compiles, and goroutine concurrency model let teams onboard new developers in weeks rather than months. Java's JIT compiler delivers exceptional peak throughput for long-running server workloads and mature observability tooling.
+
+The trade-offs are memory overhead and tail-latency predictability. Garbage-collected runtimes typically require 1.5x to 3x more RAM than equivalent Rust or C++ services to give the collector headroom before triggering frequent cycles. While modern generational and concurrent collectors keep most GC pauses under 1 to 5 milliseconds, allocation-heavy spikes can still create p99 latency jitter or CPU overhead of 5 to 15 percent during collection. For hard real-time embedded systems, OS kernels, or ultra-memory-constrained edge devices, GC runtimes remain unsuitable—whereas for network control planes and distributed backend services, Go and Java often deliver better engineering ROI than Rust.
+
+Choosing between Go, Java, and Rust in backend infrastructure often comes down to fleet scale versus team velocity. At a 20-engineer startup running 30 cloud VMs, Go's rapid onboarding and fast iteration save far more money in engineering salaries than Rust saves in cloud compute bills. At hyperscale—where a proxy, telemetry collector, or storage daemon runs across 100,000 servers—cutting RAM usage by 60 percent and eliminating p99 GC spikes in Rust can save tens of millions of dollars per year in hardware spend.
+
+Modern GC tuning has narrowed the gap for many workloads. Java 21+ with Generational ZGC keeps pause times below 1 millisecond even on multi-hundred-gigabyte heaps, and Go's `GOMEMLIMIT` soft memory cap prevents out-of-memory kills in tight Kubernetes containers, making GC languages practical for all but the strictest kernel, embedded, and ultra-low-latency tiers.

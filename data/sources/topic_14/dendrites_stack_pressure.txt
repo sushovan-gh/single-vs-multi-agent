@@ -1,0 +1,11 @@
+Lithium Dendrites, Void Formation, and Stack-Pressure Engineering
+
+Early narratives claimed that a rigid solid electrolyte would mechanically block lithium dendrites from short-circuiting a cell. Real-world electrochemistry proved more stubborn: during fast charging (>2C to 4C), metallic lithium plates unevenly into microscopic surface cracks, pores, and grain boundaries of ceramic or sulfide electrolytes, wedging them open until a conductive filament shorts the cathode.
+
+Equally tricky is stripping during discharge: as lithium metal leaves the anode faster than creep can replenish it, microscopic voids open at the solid-solid interface, spiking internal resistance and accelerating local current hot spots on the next charge. Unlike a liquid electrolyte that flows effortlessly to wet changing electrode surfaces, a solid electrolyte loses contact as the lithium anode breathes by 15 to 20 percent in thickness every cycle.
+
+Many lab cells suppress voids and dendrites by clamping cells under 2 to 10 megapascals (MPa) of external mechanical pressure. Translating multi-MPa fixtures into an automotive battery pack adds heavy steel compression plates that eat away cell-level weight savings. Bringing required stack pressure down below 0.5 to 1 MPa (or near zero via silver-carbon interlayers) is one of the defining engineering milestones for automotive viability.
+
+Anode-free solid-state architectures—where the cell is manufactured with no lithium foil at all, and lithium plates onto a bare copper or silver-carbon current collector directly from the cathode during the first charge—simplify dry-room manufacturing and maximize volumetric energy density. However, anode-free cells have zero excess lithium inventory, meaning every irreversible side reaction permanently erodes capacity; achieving 99.95+ percent coulombic efficiency per cycle is mandatory to reach 800 to 1,000 full automotive cycles.
+
+Advanced in-situ imaging (synchrotron X-ray tomography and ultrasonic sensing) is helping engineers map void nucleation and crack propagation in real time, guiding smoother surface coatings and tailored charging current profiles that taper precisely where dendrite risk peaks.

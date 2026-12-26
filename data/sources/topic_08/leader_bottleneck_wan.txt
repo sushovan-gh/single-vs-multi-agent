@@ -1,0 +1,11 @@
+Single-Leader Bottlenecks and Geo-Distributed WAN Latency
+
+In both Raft and standard Multi-Paxos, routing every write through a single leader simplifies linearizable consistency but creates two practical scaling ceilings: CPU/network saturation on the leader and cross-region wide-area network (WAN) latency.
+
+Every committed write requires the leader to append the entry locally, ship it to followers, wait for a majority to persist it to disk (fsync), and then reply to the client. Within a single datacenter (0.5 ms RTT), a single Raft group in etcd typically tops out at roughly 10,000 to 30,000 small writes per second before disk fsync and serialization saturate the leader. Across three geographic regions (say, US-East, US-Central, US-West with 30 to 70 ms inter-region RTT), every write incurs at least 1 WAN RTT—and clients in non-leader regions pay 2 WAN RTTs (forward to leader + replicate to nearest quorum).
+
+Linearizable reads also challenge single-leader systems. Simply reading from the leader's local memory risks stale reads if the leader was silently partitioned and replaced. Systems solve this either with a ReadIndex heartbeat round-trip to a quorum (safe, adds 1 RTT) or with time-bounded leader leases (zero RTT, fast, but vulnerable to linearizability violations if VM pauses or NTP clock jumps cause lease overlap).
+
+Geo-distributed SQL databases employ several placement optimizations to tame WAN latency without sacrificing consensus safety. CockroachDB and Spanner let operators pin range leaders (leaseholders) to the geographic region where most users reside, keeping local reads at 0 WAN RTT and placing two of three voting replicas in nearby availability zones while keeping the third replica in a distant region purely as a disaster-recovery tiebreaker.
+
+For read-heavy global metadata, follower reads (reading slightly stale snapshots from the nearest local replica at a bounded historical timestamp, such as `AS OF SYSTEM TIME -5s`) eliminate cross-region round trips altogether while still guaranteeing consistent, monotonic snapshot isolation.

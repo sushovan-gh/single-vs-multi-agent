@@ -1,0 +1,11 @@
+Refrigerant Transition: From R-410A to R-32, R-454B, and R-290
+
+Heat pump climate benefits can be partially offset if high-global-warming-potential (GWP) hydrofluorocarbon (HFC) refrigerants leak during installation, servicing, or end-of-life disposal. Legacy residential heat pumps relied on R-410A, which carries a 100-year GWP of 2,088.
+
+Under the Kigali Amendment, the U.S. AIM Act, and the EU F-Gas Regulation, manufacturers are phasing out R-410A in new equipment in favor of lower-GWP alternatives. In North America, R-454B (GWP 466) and R-32 (GWP 675) are becoming standard; both are classified as A2L "mildly flammable" refrigerants, requiring leak-detection sensors in air handlers, spark-free relays, and updated technician certification.
+
+Europe is moving even further toward natural refrigerants—especially R-290 (propane), which has a GWP of just 3 and excellent thermodynamic performance in cold weather (delivering high 65 to 70 C water temperatures suitable for legacy European hydronic radiators). Because R-290 is an A3 flammable gas, propane heat pumps are built as outdoor "monobloc" air-to-water units that keep the entire refrigerant circuit outside the home and circulate only water indoors.
+
+Technician training and recovery practices remain crucial during the refrigerant transition. Even with lower-GWP A2L refrigerants like R-454B and R-32, improper flare fittings on line sets cause slow leaks that degrade heating efficiency by 15 to 30 percent and release avoidable greenhouse gases. European installers are increasingly adopting factory-sealed outdoor monobloc units precisely because homeowners never need field-brazed indoor refrigerant lines.
+
+Supply-chain pricing has also shifted: as R-410A production quotas tighten under phasedown schedules, servicing older R-410A units will grow more expensive over the next decade, nudging homeowners toward newer A2L or R-290 platforms during replacement cycles.

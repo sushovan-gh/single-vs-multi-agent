@@ -1,0 +1,11 @@
+Hydroponics, Aeroponics, and Closed-Loop Water Efficiency
+
+Water efficiency is controlled-environment agriculture's strongest environmental advantage. By circulating nutrient-balanced water directly past plant roots in closed-loop hydroponic trays (nutrient film technique or deep-water culture) or misting suspended roots in aeroponic towers, indoor farms recapture transpired moisture through HVAC condensate coils and reuse it.
+
+Compared with open-field irrigated lettuce in California's Salinas Valley or Arizona's Yuma basin, vertical farms reduce water consumption by 90 to 95 percent—using roughly 10 to 20 liters of water per kilogram of leafy greens instead of 200 to 250 liters outdoors. Fertilizer is dosed precisely via inline electrical-conductivity and pH sensors, eliminating nitrate runoff into rivers and aquifers. Sealed growing rooms also exclude soil-borne pathogens and insects, removing the need for chemical pesticides and reducing post-harvest washing losses.
+
+Operational discipline is still crucial. Recirculating water loops can spread root pathogens such as Pythium across an entire rack within 48 hours if UV sterilization, ozone treatment, and dissolved-oxygen controls fail. Aeroponic nozzles also clog easily with mineral salts, making simpler hydroponic ebb-and-flow or NFT channels more reliable in commercial-scale plants.
+
+Substrate choice and waste streams also shape the environmental footprint of indoor hydroponics. Many commercial farms germinate seeds in single-use rockwool (spun basalt fiber) or peat plugs that end up in landfills after every 25-day harvest cycle. Newer facilities are transitioning to biodegradable coconut-coir, wood-fiber, or cellulose plugs to eliminate solid-waste disposal fees and align with retail sustainability scorecards.
+
+Meanwhile, automated fertigation systems continuously monitor electrical conductivity, pH, dissolved oxygen, and ion-specific concentrations (nitrate, potassium, calcium) so nutrient solutions can recirculate for weeks rather than being dumped weekly. Maintaining dissolved oxygen above 7 to 8 mg/L and chilled root-zone water near 18 to 20 degrees Celsius prevents root rot while maximizing nutrient uptake speed.

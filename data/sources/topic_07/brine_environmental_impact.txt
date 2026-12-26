@@ -1,0 +1,11 @@
+Brine Disposal and Marine Ecological Trade-Offs
+
+For every liter of freshwater produced at a typical 45-to-50-percent recovery SWRO plant, roughly 1.0 to 1.5 liters of hypersaline concentrate (65,000 to 70,000 mg/L salinity) must be discharged. Because brine is denser than ambient seawater, poorly engineered outfalls sink to the seabed, creating oxygen-depleted benthic plumes that stress seagrass beds and bottom-dwelling invertebrates. Brine streams can also carry residual antiscalants, coagulants, and trace copper from plant piping unless neutralized.
+
+Modern coastal facilities mitigate marine impacts through multi-port offshore diffusers positioned in high-current zones, which dilute brine back to within 1 to 2 percent of ambient salinity within 50 to 100 meters of the outfall. Subsurface intake wells beneath sandy seabeds also prevent the impingement and entrainment of fish larvae and plankton compared with open-ocean intake pipes, though subsurface intakes are geologically feasible only at select sites.
+
+Inland brackish desalination faces an even harder brine problem because ocean discharge is unavailable. Inland plants must rely on deep-well injection, evaporation ponds, or expensive zero-liquid-discharge (ZLD) crystallizers that can double total water cost. Brine mining—extracting magnesium, lithium, or caustic soda—remains an active research area but is not yet commercially profitable at municipal scale.
+
+Environmental monitoring around well-designed modern outfalls—such as Sydney's Kurnell plant and Israel's Sorek diffusers—shows that benthic communities remain healthy when diffuser jets achieve rapid near-field dilution and avoid sensitive coral reefs or enclosed, low-circulation bays (such as parts of the Persian Gulf, where cumulative multi-plant brine discharge is measurably raising regional salinity and water temperature).
+
+Co-locating SWRO outfalls with existing coastal power-plant cooling water discharges was historically popular because cooling water diluted brine before ocean release, though the retirement of once-through coastal thermal power plants is pushing new desalination builds toward standalone multi-port offshore diffusers and subsurface intake galleries.

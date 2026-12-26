@@ -1,0 +1,11 @@
+Policy Levers: Air-Rail Integration, Pricing, and Slot Reallocation
+
+Governments aiming to shift short-haul flights onto rail rely on a mix of regulatory, pricing, and intermodal measures. In 2023, France enacted a ban on domestic flights where a direct high-speed rail alternative exists in under 2.5 hours with frequent daily service. Critics noted that the initial scope affected only a handful of routes (such as Paris Orly to Bordeaux, Nantes, and Lyon) because connecting hub flights at Charles de Gaulle were exempted, highlighting that bans alone have narrow impact unless paired with airport-station integration.
+
+Direct air-rail hubs—such as Frankfurt Airport, Amsterdam Schiphol, and Paris Charles de Gaulle—allow airlines to replace 300-kilometer feeder flights with through-ticketed HSR segments, protecting passengers on missed connections and freeing scarce airport runway slots for long-haul international flights that cannot be served by rail.
+
+Pricing signals matter equally. Aviation jet fuel enjoys international tax exemptions under legacy bilateral agreements, whereas electric trains pay electricity taxes and track-access charges that can represent 30 to 45 percent of ticket prices in Europe. Extending carbon pricing (such as the EU Emissions Trading System) to domestic aviation while trimming rail track-access fees narrows the fare gap without requiring outright route bans.
+
+Seamless ticketing and baggage handling remain underrated friction points in air-rail substitution. When passengers must book a train ticket and a connecting flight separately—with no missed-connection protection if a train is delayed—most travelers stick to connecting flights. Expanding IATA intermodal interline codeshares (such as Lufthansa Express Rail and Air France Train+Air) gives travelers a single boarding pass and automatic rebooking, making rail feeders invisible to the customer.
+
+Finally, slot reallocation policies at slot-constrained hubs ensure that freed short-haul runway slots do not simply get refilled by additional short-haul frequencies from rival carriers. Pairing airport noise/carbon caps with guaranteed rail-hub timetable coordination aligns airline incentives with national transport decarbonization goals.

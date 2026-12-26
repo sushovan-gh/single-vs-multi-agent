@@ -1,0 +1,11 @@
+Manufacturing Yield, Dry-Room Capex, and Cost Parity Hurdles
+
+Moving from 2-Ah coin or single-layer pouch cells in a lab to 50-to-100-Ah multi-layer automotive cells exposes brutal manufacturing economics. Solid-state separators must be ultra-thin (15 to 30 micrometers) and completely pinhole-free across square meters of electrode area; a single microscopic crack or ceramic defect scraps an entire multi-layer cell stack.
+
+Current pilot lines for all-solid-state cells report yields well below the 90-to-95-percent threshold required for profitable gigafactory operation. Specialized dry-room dew points (minus 50 to minus 60 C for sulfides), isostatic pressing steps, and thin lithium-metal foil handling (or anode-free plating architectures) require new equipment that cannot simply reuse existing liquid lithium-ion coating lines.
+
+Initial low-volume solid-state cells are estimated to cost $250 to $400+ per kWh—3x to 4x higher than mature LFP packs ($60 to $90/kWh at cell level). Furthermore, liquid lithium-ion is a moving target: silicon-carbon composite anodes and cell-to-pack LFP/NMC designs are steadily pushing conventional EV packs past 200 to 300 Wh/kg with 12-to-18-minute fast charging, raising the commercial bar solid-state must beat.
+
+Dry-electrode coating processes—pressing dry powder binders and active materials directly onto foils without toxic NMP solvents or 100-meter drying ovens—are seen as a critical enabler for both liquid and solid-state gigafactories, cutting factory floor space and energy use by 20 to 30 percent while avoiding solvent reactions with moisture-sensitive sulfide electrolytes.
+
+Supply-chain scaling also demands new upstream precursor capacity: battery-grade lithium sulfide (Li2S), ultra-thin (<20 micrometer) lithium-metal foils, and high-purity lanthanum/zirconium oxides currently exist only in specialty-chemical volumes, requiring multi-billion-dollar upstream investment before automotive-scale cost parity can materialize.

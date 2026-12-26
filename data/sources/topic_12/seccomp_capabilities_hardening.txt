@@ -1,0 +1,11 @@
+Hardening Standard Containers: Capabilities, Seccomp-BPF, and LSMs
+
+Before jumping to heavier virtualization, engineering teams can eliminate a large fraction of container escape paths using built-in Linux hardening layers at negligible performance cost (typically under 1 to 2 percent CPU overhead).
+
+First, dropping all Linux capabilities (`--cap-drop=ALL`) and running as a non-root user inside a read-only root filesystem prevents trivial privilege escalations and blocks attackers from modifying binaries on disk. User namespaces (now supported natively in Kubernetes 1.30+ pods) map container UID 0 to an unprivileged high UID on the host, neutralizing many kernel-object ownership attacks.
+
+Second, Seccomp-BPF filters restrict which system calls a process may invoke. Docker and containerd's default seccomp profile blocks roughly 40+ dangerous syscalls (including `kexec_load`, `mount`, `ptrace`, and `unshare`), while tailored per-service profiles can block over 200 unused syscalls. Third, Linux Security Modules (AppArmor or SELinux) enforce mandatory access control over file paths and socket labels. These controls are essential defense-in-depth for trusted first-party microservices, though they still leave a shared kernel beneath multi-tenant untrusted code.
+
+Enforcing these controls consistently across large engineering teams requires automation rather than manual Dockerfile reviews. Kubernetes Pod Security Standards ("restricted" profile) and policy engines like OPA Gatekeeper or Kyverno automatically reject deployments that request root UIDs, privilege escalation (`allowPrivilegeEscalation: true`), or missing seccomp profiles before pods are ever scheduled.
+
+Generating custom per-service seccomp profiles used to be tedious, but modern eBPF recording tools (such as `inspektor-gadget` or Kubernetes Security Profiles Operator) can observe a microservice under staging load tests and emit a minimal allowlist profile automatically, cutting exposed kernel surface area by more than 60 percent with zero developer friction.

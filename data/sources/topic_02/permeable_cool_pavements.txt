@@ -1,0 +1,11 @@
+Permeable and Reflective Pavements for Street-Level Cooling
+
+Roadways and parking lots account for 30 to 40 percent of surface area in many North American cities, acting as vast thermal batteries that radiate heat long after sunset. Two pavement interventions target this stock: reflective cool-pavement coatings and permeable pavements (porous asphalt, pervious concrete, or interlocking pavers).
+
+Reflective mineral coatings raise asphalt albedo from roughly 0.08 to 0.30–0.40, cutting peak pavement surface temperatures by 5 to 12 degrees Celsius. However, street-level studies in Phoenix found an important nuance: while reflective roads stay cooler to the touch, reflected shortwave radiation can slightly raise mean radiant temperature for pedestrians standing directly on the street at midday unless paired with overhead tree shade.
+
+Permeable pavements cool surfaces through moisture retention and evaporative cooling after rain events while simultaneously reducing urban flash flooding by infiltrating 60 to 80 percent of stormwater runoff. Upfront installation costs run 15 to 30 percent higher than conventional asphalt ($8 to $16 per square foot). Their biggest operational weakness is clogging: fine sediment and leaf litter fill pore spaces within 2 to 4 years unless cities commit to biannual vacuum-sweeping trucks, which many cash-strapped public works departments defer.
+
+Life-cycle testing reveals that cool-pavement coatings perform best on low-traffic residential streets, schoolyards, and parking lots rather than heavy-truck arterial corridors, where tire abrasion and oil drips darken coatings within 18 to 36 months. Reapplication cycles every 5 to 7 years must therefore be priced into municipal street-resurfacing schedules rather than treated as one-time capital grants.
+
+For permeable pavements, cold-climate engineers verify freeze-thaw durability by designing deep open-graded crushed-stone sub-bases (30 to 45 centimeters) that drain meltwater below the frost line before ice lenses can form. When properly maintained with vacuum sweepers, permeable parking lots also reduce winter black-ice formation and cut road-salt usage by 50 to 75 percent, protecting urban streams from chloride runoff.

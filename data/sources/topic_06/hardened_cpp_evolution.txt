@@ -1,0 +1,11 @@
+Hardening Modern C++: Incremental Gains and Remaining Gaps
+
+Because billions of lines of mission-critical C and C++ power databases, browsers, avionics, and financial engines, wholesale rewrites are rarely practical. Modern C++ (C++17/20/23) plus compiler hardening offers a pragmatic path to eliminate large classes of legacy bugs in place.
+
+Using `std::unique_ptr`, `std::shared_ptr`, `std::vector`, and `std::span` replaces raw owning pointers and C-style arrays. Enabling hardened standard library modes—such as libc++ and libstdc++ bounds-checking flags—blocks most spatial buffer overflows at a typical 1 to 3 percent CPU overhead. Static analyzers, AddressSanitizer (ASan), and UndefinedBehaviorSanitizer (UBSan) in CI pipelines catch bugs before release, while hardware features like ARM Memory Tagging Extension (MTE) probabilistically detect memory corruption in production.
+
+However, C++ hardening still struggles with complete temporal safety. References or `std::string_view` handles can still dangle after container reallocation or object destruction, and multi-threaded data races remain undetected by the compiler. Proposed C++ "Safe Profiles" aim to restrict unsafe subsets, but retrofitting borrow-checking semantics onto a language without lifetime annotations in its standard interfaces remains an unsolved standardization challenge.
+
+Deployment experience at Google, Apple, and Meta shows that C++ standard-library hardening delivers immediate, measurable security wins on existing codebases at minimal engineering effort. Turning on libc++ hardened bounds checks across Google's production C++ services caught hundreds of latent out-of-bounds bugs in tests and production with under 0.5 percent fleet-wide CPU overhead, proving that spatial safety in C++ is largely an opt-in compiler and library discipline problem.
+
+Yet organizations maintaining 20-year-old C++ codebases note that enforcing modern subsets across hundreds of engineers requires strict lint gates, continuous fuzzing (libFuzzer/OSS-Fuzz), and sanitizer-enabled CI builds. Even with every sanitizer enabled, C++ cannot offer the compile-time guarantee that a new hire's pull request is free of subtle use-after-free or data-race bugs—a structural gap that keeps driving greenfield security-critical modules toward Rust.

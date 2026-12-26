@@ -1,0 +1,11 @@
+Perplexity vs Downstream Accuracy: Where Quantization Breaks
+
+Standard quantization benchmarks often report WikiText-2 perplexity, where Q4_K_M typically adds only 0.05 to 0.25 perplexity points over FP16 for 7B–8B models (and Q8_0 adds under 0.01). While Q4_K_M retains roughly 97 to 99 percent of FP16 performance on general QA and summarization, raw perplexity can mask sharper degradation on brittle downstream tasks.
+
+Empirical evaluations on multi-step math (GSM8K), code generation (HumanEval), and strict JSON tool-calling show a distinct cliff below 4 bits. At 3-bit (Q3_K_M) and especially 2-bit (Q2_K / IQ2), models increasingly emit malformed JSON arguments, hallucinate tool names, drop constraints in long system prompts, or enter repetitive token loops—even when WikiText perplexity looks only modestly worse.
+
+Model size interacts strongly with bit width: a 70B model quantized to 4-bit (Q4_K_M, ~40 GB) consistently outperforms an unquantized FP16 8B model (~16 GB) on reasoning benchmarks, whereas small 1B–3B models have far less parameter redundancy and suffer noticeably more accuracy loss when pushed down to 4 bits.
+
+Practical engineering teams therefore evaluate quantized checkpoints on task-specific golden eval sets—testing JSON schema adherence, citation faithfulness, refusal behavior, and domain-specific extraction—rather than relying on public leaderboard perplexity alone. A 0.15 perplexity bump that looks harmless on WikiText can occasionally translate into a 5-to-10-percent jump in malformed tool calls on a 7B model.
+
+Temperature and sampling settings interact with quantization noise too: using low temperature (0.0 to 0.2) and grammar-constrained decoding (JSON schema / GBNF grammars in llama.cpp and Ollama's `format: "json"`) eliminates syntactic formatting failures on 4-bit local models, though grammar constraints cannot fix semantic reasoning errors or hallucinated facts.

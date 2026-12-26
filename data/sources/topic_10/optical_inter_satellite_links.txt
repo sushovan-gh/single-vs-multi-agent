@@ -1,0 +1,11 @@
+Optical Inter-Satellite Links (OISLs) and Space Routing
+
+First-generation LEO broadband operated as a "bent pipe": a user terminal beamed packets up to a passing satellite, which immediately relayed them down to a nearby terrestrial ground gateway connected to fiber. That design left mid-ocean ships, transpolar aircraft, and remote regions without nearby ground stations offline.
+
+Second-generation constellations deploy Optical Inter-Satellite Links (OISLs)—free-space laser transceivers connecting adjacent satellites within the same orbital plane and across neighboring planes at 10 to 100 Gbps per link. Laser links turn the constellation into an orbital mesh network capable of delivering broadband over oceans, deserts, and polar routes with minimal ground gateways.
+
+Laser routing also unlocks a subtle physics advantage on long-haul intercontinental paths: light travels roughly 30 to 45 percent faster in the vacuum of space than inside silica optical fiber (refractive index ~1.47). Over distances exceeding 3,000 to 5,000 kilometers, multi-hop orbital laser routing can theoretically undercut submarine fiber latency—attracting high-value maritime, aviation, and financial enterprise customers—though dynamic topology changes as satellites cross polar seams make orbital routing protocols far more complex than static terrestrial BGP.
+
+Engineering OISLs at scale is non-trivial: two spacecraft moving at 7.5 km/s thousands of kilometers apart must acquire and track micron-scale laser beams continuously using precision gimbals and star trackers despite thermal expansion as satellites pass in and out of Earth's shadow every 90 minutes.
+
+Geopolitics and national sovereignty add a regulatory layer to space routing. Several governments require that domestic user traffic land at an in-country ground gateway for lawful-interception and data-residency compliance rather than traversing orbital laser hops to foreign gateways, limiting where operators can legally deploy pure space-mesh routing.

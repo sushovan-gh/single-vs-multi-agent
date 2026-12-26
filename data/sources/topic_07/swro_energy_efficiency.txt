@@ -1,0 +1,11 @@
+Seawater Reverse Osmosis (SWRO): Energy Curve and Membrane Limits
+
+Seawater reverse osmosis (SWRO) forces saline water (~35,000 mg/L total dissolved solids) across semi-permeable polyamide membranes at pressures of 55 to 70 bar to overcome osmotic pressure. Over the past four decades, SWRO energy intensity has plunged from more than 10 kWh per cubic meter in the 1970s to roughly 3.0 to 4.0 kWh per cubic meter at modern large-scale plants (such as Israel's Sorek facilities and California's Carlsbad plant).
+
+The largest leap came from isobaric energy recovery devices (pressure exchangers), which transfer up to 96 percent of the hydraulic pressure from the high-pressure brine reject stream directly back to incoming seawater feed, slashing main pump power. High-permeability thin-film composite membranes and variable-frequency drives contributed additional gains.
+
+Physics now limits further dramatic reductions: the thermodynamic minimum energy required to separate seawater at 50 percent recovery is approximately 1.06 kWh per cubic meter, and practical hydraulic, intake, and pretreatment overhead keep total plant energy around 2.8 to 3.8 kWh/m3. Electricity accounts for 35 to 50 percent of SWRO operating cost. Additionally, algal blooms, silt, and biofouling require chemical pretreatment and periodic membrane cleanings, raising operating costs along biologically productive coastlines.
+
+Hybridizing SWRO plants with dedicated solar PV or wind power—and operating membrane trains flexibly when grid electricity prices are negative or low—is emerging as a practical way to lower both carbon intensity and operating bills. Because potable water can be stored cheaply in concrete reservoirs or underground aquifers for days or weeks, desalination plants can act as dispatchable industrial loads, ramping down during evening electricity peaks and ramping up at solar midday.
+
+Next-generation membrane research focuses on chlorine-tolerant aquaporin biomimetic membranes and thin-film nanocomposites that resist biofouling and reduce chemical cleaning downtime. While these materials cannot beat the thermodynamic separation floor, they can trim pretreatment chemical costs and extend membrane replacement intervals from 5 to 7 years toward 8 to 10 years.

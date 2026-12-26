@@ -1,0 +1,11 @@
+Partial Indexes and Covering Indexes (INCLUDE)
+
+Two underused PostgreSQL features—partial indexes and covering indexes—often deliver larger real-world speedups than switching index types altogether.
+
+A partial index attaches a WHERE predicate to CREATE INDEX, indexing only the subset of rows that queries actually target. For example, in an orders table with 50 million completed rows and 20,000 rows where status = 'pending', creating an index with WHERE status = 'pending' shrinks the index by more than 99 percent. It stays pinned in RAM, speeds up worker queues, and incurs zero write overhead on updates to completed rows. The query planner uses the partial index automatically whenever a query's WHERE clause mathematically implies the index predicate.
+
+Covering indexes add non-key payload columns via the INCLUDE clause: CREATE INDEX idx_orders_acct ON orders (account_id) INCLUDE (total_cents, status). Because payload columns are stored only in B-tree leaf pages—not internal branch pages—tree height stays compact while allowing Index-Only Scans that answer queries without fetching heap pages. However, Index-Only Scans depend on PostgreSQL's visibility map: if a heap page has been recently modified and not yet marked all-visible by VACUUM, PostgreSQL must still visit the heap to verify MVCC tuple visibility.
+
+Combining partial and covering indexes unlocks further efficiency on hot operational workflows. For instance, a payments table might define a partial covering index on `(merchant_id, created_at) INCLUDE (amount_cents)` with `WHERE state = 'unsettled'`. Dashboard queries calculating unsettled merchant balances execute as sub-millisecond Index-Only Scans over a tiny RAM-resident index while leaving settled historical records unindexed.
+
+Engineers must still guard against index proliferation. Monitoring `pg_stat_user_indexes` (`idx_scan`, `idx_tup_read`, `idx_tup_fetch`) in production regularly reveals redundant or unused indexes—such as a standalone index on `(tenant_id)` that is completely shadowed by a composite index on `(tenant_id, created_at)`. Dropping redundant indexes improves write throughput and shrinks backup and replication footprints with zero query regression.

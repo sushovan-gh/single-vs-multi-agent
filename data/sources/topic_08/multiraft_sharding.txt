@@ -1,0 +1,11 @@
+Multi-Raft Sharding in Production Databases (etcd, CockroachDB, TiKV)
+
+Because a single Raft group cannot scale beyond one node's CPU and disk bandwidth, modern distributed SQL and KV stores—including CockroachDB, TiKV, and YugabyteDB—partition the keyspace into thousands or tens of thousands of independent 64 MB to 512 MB ranges (shards), each running its own Raft consensus group.
+
+This "Multi-Raft" architecture spreads leaders evenly across all nodes in a cluster so every server simultaneously serves as leader for some ranges and follower for others, unlocking linear horizontal write scaling. Multi-Raft implementations also coalesce heartbeats at the node-to-node transport layer so 10,000 ranges do not flood the network with 10,000 separate timer ticks per second, and hibernate idle ranges that receive no traffic.
+
+However, Multi-Raft introduces coordination overhead of its own. Transactions spanning multiple ranges require an additional two-phase commit (2PC) layer on top of Raft, multiplying latency. Rebalancing ranges during node additions or failures streams gigabytes of Raft snapshots across the network, which can compete with foreground query traffic unless strictly rate-limited.
+
+Operational tuning of Multi-Raft clusters focuses heavily on preventing "thundering herd" failover storms. If a single physical server hosting 2,000 range leaders crashes unexpectedly, all 2,000 Raft groups simultaneously trigger election timeouts, request votes, and catch up followers—potentially saturating network cards and CPU cores across surviving nodes. Staggering election timeouts, prioritizing foreground traffic over snapshot transfers, and gracefully transferring leadership before planned rolling restarts keep p99 query latency smooth during maintenance.
+
+Log compaction and snapshotting also require careful sizing. Retaining a short Raft log saves disk space, but if a follower falls behind during a brief 5-minute network blip and its needed entries were already compacted, the leader must ship a full multi-hundred-megabyte range snapshot to catch it up, multiplying network load.

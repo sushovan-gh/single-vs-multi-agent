@@ -1,0 +1,11 @@
+Which Crops Work Indoors—and Which Do Not
+
+A persistent misconception in early vertical-farming pitches was that indoor towers could feed cities staple calories. In practice, crop viability is governed by harvest index (the edible fraction of plant biomass), growth cycle speed, water content, and retail price per kilogram.
+
+Leafy greens (butterhead lettuce, baby spinach, arugula), culinary herbs (basil, cilantro, mint), and microgreens thrive indoors because 80 to 90 percent of the plant is edible, harvest cycles take only 18 to 35 days, plants grow compactly under 30-to-40-centimeter vertical rack clearances, and retail prices reach $12 to $25 per kilogram. Strawberries and dwarf tomatoes are emerging as secondary niches, though fruiting crops require pollination, higher light intensity, and taller trellises that reduce vertical stacking density.
+
+Staple calorie crops—wheat, rice, maize, soybeans, and potatoes—remain economically unviable indoors. Producing enough calories from indoor wheat would require roughly 50 to 100 times more electricity per dollar of grain value than the market price of wheat, because cereals demand intense solar radiation and sell for under $0.40 per kilogram. Vertical farming is therefore a complement for perishable produce, not a replacement for broad-acre agriculture.
+
+Breeding genetics tailored specifically for indoor environments is an emerging lever to improve vertical-farm economics. Almost all commercial lettuce, tomato, and berry varieties were bred over decades for open-field traits—thick skins for long-haul shipping, wind resistance, and drought tolerance—none of which matter inside a climate-controlled room. Speed-breeding dwarf, compact, fast-maturing indoor cultivars can raise yield per kilowatt-hour by 20 to 35 percent without changing hardware.
+
+Beyond fresh food, controlled-environment vertical farms also carve out profitable niches in seedling propagation (producing uniform, disease-free young plants for outdoor orchards and greenhouses) and molecular farming for high-value botanical extracts, where retail value per kilogram is 10x to 50x higher than salad greens.

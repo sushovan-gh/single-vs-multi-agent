@@ -1,0 +1,11 @@
+Reusable Launch Economics and User Terminal Engineering
+
+LEO mega-constellations failed financially in the 1990s (such as Iridium and Teledesic) largely because expendable rockets cost $10,000 to $20,000 per kilogram to orbit and spacecraft weighed several tonnes each. Two engineering breakthroughs inverted the economics over the past decade: vertical-landing reusable boosters and mass-produced flat-panel satellites.
+
+Reusable medium-lift rockets have brought internal marginal launch costs down to roughly $1,500 to $3,000 per kilogram, allowing operators to deploy 20 to 60 compact satellites (250 to 800 kg each) on a single flight. Automotive-style assembly lines using commercial off-the-shelf radiation-tolerant electronics reduced per-satellite manufacturing costs from tens of millions of dollars to under $500,000 to $1 million.
+
+On the ground, electronically steered phased-array antennas replaced mechanical tracking dishes that would wear out tracking fast-moving LEO passes. Early user terminals cost operators $1,500 to $2,500 to manufacture and were sold at a steep subsidy for $500 to $600; high-volume silicon integration has since pushed terminal BOM costs down toward $300 to $500, though terminals still consume 40 to 100 watts of continuous power.
+
+Next-generation super-heavy reusable launch vehicles—capable of lifting 100+ tonnes to LEO—aim to push launch costs even lower while allowing larger, higher-capacity spacecraft with direct-to-cell antennas that communicate with unmodified 4G/5G smartphones in dead zones. However, direct-to-cell spectrum bandwidth is limited to text messaging, voice, and low-rate data rather than replacing dedicated broadband terminals.
+
+Vertical integration has been a decisive competitive moat: operators that control both launch cadence and satellite manufacturing iterate hardware generations every 12 to 18 months, whereas competitors relying on external launch brokers face multi-year manifest backlogs and higher per-kilogram pricing.

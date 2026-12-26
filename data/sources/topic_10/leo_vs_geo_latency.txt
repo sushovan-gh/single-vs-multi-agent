@@ -1,0 +1,11 @@
+Orbital Altitude, Latency, and Coverage Geometry: LEO vs GEO
+
+Traditional broadband satellites sit in Geostationary Earth Orbit (GEO) at 35,786 kilometers above the equator, matching Earth's rotation so a single spacecraft illuminates an entire continent continuously. While GEO requires only 3 to 4 satellites for near-global coverage (excluding high-latitude polar regions), the speed of light imposes an unavoidable round-trip propagation delay of 480 milliseconds, rising to 550 to 700 milliseconds once routing and modem processing are included. That latency degrades video conferencing, real-time cloud applications, and interactive gaming.
+
+Low-Earth Orbit (LEO) constellations operate at altitudes of 340 to 1,200 kilometers—roughly 30 to 100 times closer to Earth. Signal round-trip latency drops to 25 to 50 milliseconds, comparable to terrestrial cable or 4G/5G wireless networks, while lower free-space path loss supports higher throughput (50 to 250 Mbps downstream) to compact phased-array user dishes.
+
+The geometric trade-off is fleet size and turnover. A LEO satellite races across the sky at 7.5 km/s and remains visible to a ground user for only 4 to 8 minutes before handing off to the next spacecraft. Continuous global coverage therefore requires hundreds to thousands of satellites (for example, 6,000+ active Starlink satellites or 600+ OneWeb satellites). Atmospheric drag at 500 km also limits operational lifetimes to roughly 5 to 7 years, requiring perpetual replenishment launches.
+
+Multi-orbit hybrid networks are emerging as an alternative to pure LEO or pure GEO deployments. Medium-Earth Orbit (MEO) constellations (such as SES O3b mPOWER at ~8,000 km) achieve ~150 ms latency with far fewer satellites than LEO, while maritime and aviation operators increasingly combine GEO high-throughput spot beams for bulk capacity over busy hubs with LEO terminals for low-latency interactive traffic and polar coverage.
+
+Weather attenuation also differs by frequency band: LEO constellations operating in Ku-band (12–18 GHz) and Ka-band (26–40 GHz) experience rain fade during heavy tropical downpours, though adaptive coding and modulation plus dynamic handoff to higher-elevation satellites help maintain link availability above 99 percent in most climates.

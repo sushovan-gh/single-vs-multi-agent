@@ -1,0 +1,11 @@
+AMRs vs AGVs: Dynamic SLAM Navigation in Modern Warehouses
+
+For decades, automated guided vehicles (AGVs) moved pallets along rigid factory routes using floor-embedded wires, magnetic strips, or optical reflectors. If a stray pallet blocked an AGV's path, the vehicle stopped dead until a human cleared the aisle; reconfiguring a warehouse layout required tearing up floor infrastructure.
+
+Autonomous Mobile Robots (AMRs) replace fixed tracks with onboard 2D/3D LiDAR, depth cameras, wheel odometry, and Simultaneous Localization and Mapping (SLAM) software. An AMR builds a digital map of the facility, localizes itself within centimeters, and dynamically replans routes around forklifts, workers, and temporary obstructions. Deploying an AMR fleet in an existing brownfield warehouse takes weeks rather than months and avoids floor civil work.
+
+Two main AMR form factors dominate e-commerce fulfillment: goods-to-person (G2P) pods that lift entire shelving racks or tote stacks to stationary human pickers, and collaborative person-to-goods (P2G) "cobot" carts that meet associates in aisles and ferry filled totes to packing stations. G2P systems maximize storage density and throughput (200 to 400 picks per hour versus 70 to 100 manual walking picks) but require fenced robot zones, whereas collaborative carts work safely alongside humans in legacy racking at lower upfront cost.
+
+Battery chemistry and charging strategy are crucial to continuous 24/7 warehouse utilization. Modern AMR fleets predominantly use fast-charging LFP or lithium-titanate (LTO) packs that recharge from 20 to 80 percent in 15 to 30 minutes at automated opportunity-charging docks between tasks, achieving 90+ percent fleet availability without manual battery swaps.
+
+Floor quality also matters more than brochures suggest. Dusty concrete, wet dock transitions, glossy epoxy reflections, and uneven expansion joints can confuse optical depth cameras or induce wheel slip in odometry; successful deployments pair LiDAR SLAM with occasional floor fiducial markers (QR/AprilTags) at high-precision pick stations to reset localization drift to millimeter accuracy.

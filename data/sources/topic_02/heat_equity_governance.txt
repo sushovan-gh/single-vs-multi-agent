@@ -1,0 +1,11 @@
+Heat Equity, Maintenance Budgets, and Portfolio Strategy
+
+Urban heat is rarely distributed evenly. Historical zoning, industrial siting, and underinvestment mean lower-income neighborhoods frequently have 15 to 25 percentage points less tree canopy and significantly more impervious asphalt than affluent districts, leaving them 2 to 4 degrees Celsius hotter during lethal heatwaves. Residents in older, uninsulated rental housing also face a split-incentive problem: landlords pay for cool roofs or insulation, while tenants pay summer utility bills.
+
+Cities that rely solely on voluntary rebates often see subsidies captured disproportionately by wealthier homeowners. Effective municipal heat plans therefore pair targeted public investment—prioritizing transit corridors, schoolyards, and public housing roofs—with enforceable cool-roof building codes for all roof replacements.
+
+Governance studies emphasize that no single intervention solves urban heat alone. Cool roofs deliver fast, cheap building-scale relief in year one; street trees take a decade to mature but provide unmatched pedestrian shade and ecological co-benefits; permeable pavements work best when budgeted alongside stormwater utilities that fund vacuum maintenance; and district cooling fits high-density growth corridors. Across all four measures, recurring operations and maintenance funding—not initial grant capital—determines whether cooling gains persist five years after ribbon-cutting.
+
+Public-health departments now integrate spatial heat-vulnerability indices—combining satellite land-surface temperature, air-conditioning ownership, age demographics, and chronic respiratory illness rates—directly into capital budgeting. Targeting cooling centers, shaded bus shelters, and subsidized residential heat-pump programs to the hottest census tracts cuts heat-stroke mortality far more effectively than city-wide averages suggest.
+
+Measurement and verification prevent greenwashing in municipal heat programs. Cities increasingly pair high-resolution satellite thermal imagery with ground-level sensor networks mounted on municipal buses and lamp posts to track actual pedestrian wet-bulb globe temperatures before and after interventions, ensuring public dollars flow toward measures that demonstrably cool lived streetscapes rather than merely looking good in architectural renderings.

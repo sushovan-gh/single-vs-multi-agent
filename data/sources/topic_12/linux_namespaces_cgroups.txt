@@ -1,0 +1,11 @@
+Standard Linux Containers: Namespaces, Cgroups, and the Shared-Kernel Boundary
+
+Contrary to common shorthand, a Linux container is not a lightweight virtual machine; it is an ordinary Linux process (or process tree) wrapped in kernel isolation primitives. Linux namespaces (PID, Mount, Network, UTS, IPC, and User) restrict what a process can see, giving it its own filesystem view, process ID 1, and virtual network interface. Control groups (cgroups v2) cap and account for CPU, memory, PIDs, and block I/O so one noisy container cannot starve neighbors.
+
+Because containers execute natively on the host CPU with zero hypervisor translation, compute, memory, and disk performance match bare-metal Linux within 1 to 2 percent, and cold-start times sit under 50 milliseconds. That efficiency explains why OCI containers dominate cloud-native microservices.
+
+The fundamental security weakness is the shared host kernel. Linux exposes over 350 system calls plus complex subsystems like io_uring, netfilter, and eBPF. If an attacker achieves code execution inside a container and exploits an unpatched host kernel privilege-escalation vulnerability (such as Dirty Pipe or netfilter use-after-free CVEs), they can escape the namespace boundary and compromise every other container on the host. Running containers as root (UID 0) without user-namespace remapping makes escapes far easier.
+
+Another subtle risk in standard containers is overly permissive runtime mounts. Mounting the host's Docker socket (`/var/run/docker.sock`), running `--privileged`, or sharing the host PID or network namespace effectively erases container isolation altogether, granting trivial root-equivalent control over the underlying node. Security audits of production Kubernetes clusters routinely find that misconfigured pod specs and overly broad RBAC permissions cause more real-world compromises than zero-day kernel exploits.
+
+Operational visibility also benefits from shared-kernel architecture: eBPF-based runtime security tools (such as Falco, Tetragon, and Cilium) attach directly to host kernel tracepoints to monitor every container's syscalls, file opens, and network flows with under 2 percent overhead, detecting anomalous shells or reverse connections in real time.

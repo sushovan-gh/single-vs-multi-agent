@@ -1,0 +1,11 @@
+Cold-Climate Heat Pump Engineering: Inverters and Vapor Injection
+
+Early air-source heat pumps earned a poor reputation in northern winters because fixed-speed compressors lost over half their heating capacity below 0 degrees Celsius (32 F), forcing homes onto expensive electric resistance backup strips. Modern cold-climate air-source heat pumps (ccASHPs) solve this with two core mechanical advances: variable-speed inverter compressors and enhanced vapor injection (EVI).
+
+Variable-speed inverter drives modulate compressor RPM continuously to match a home's real-time heat loss rather than cycling abruptly on and off. As outdoor temperatures plunge and refrigerant vapor becomes less dense, the inverter speeds up to maintain mass flow. Enhanced vapor injection adds an intermediate economizer heat exchanger that injects medium-pressure refrigerant vapor mid-compression, lowering discharge temperatures and boosting heating output by 20 to 30 percent in deep cold.
+
+In U.S. Department of Energy Cold Climate Heat Pump Challenge field trials across Minnesota, Maine, and Canada, certified ccASHP prototypes delivered 100 percent of nominal heating capacity at minus 15 degrees Celsius (5 F) and continued operating reliably down to minus 25 to minus 30 degrees Celsius. Periodic defrost cycles—briefly reversing flow for 3 to 7 minutes to melt frost off the outdoor coil—still reduce effective net capacity by 5 to 10 percent during humid freezing weather.
+
+Cold-climate reliability also depends heavily on installation craft rather than factory hardware alone. Outdoor units in snowy regions must be mounted on elevated stands 30 to 45 centimeters above average snowpack depth with clear condensate drainage paths so defrost meltwater does not freeze into an ice block that crushes the bottom coil or fan blades.
+
+Acoustic performance has improved markedly alongside inverter controls: modern variable-speed outdoor condensers typically run at 45 to 55 dBA—comparable to a quiet refrigerator or light rainfall—avoiding the loud startup clunk of legacy single-stage compressors and making them easier to site on tight urban lots.

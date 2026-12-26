@@ -1,0 +1,287 @@
+[
+  {
+    "id": "topic_01",
+    "title": "Grid-Scale Battery Storage Technologies",
+    "prompt": "Compare lithium-iron-phosphate (LFP), iron-air, sodium-ion, and pumped hydro storage for utility grids, covering duration, round-trip efficiency, costs, and deployment bottlenecks.",
+    "key_facts": [
+      "LFP dominates 2-to-4-hour storage with 85-90% round-trip efficiency and installed costs around $240-$310/kWh.",
+      "Iron-air batteries target 100-hour multi-day storage with lower round-trip efficiency (~40-45%) but projected pack costs near $20-$30/kWh.",
+      "Pumped hydro still represents over 90% of global installed grid storage capacity with 70-80% efficiency and 40-60 year asset life.",
+      "Sodium-ion avoids lithium and cobalt supply constraints with better cold-weather tolerance but lower energy density (140-160 Wh/kg).",
+      "Grid interconnection queues (3-5 years) and transformer lead times (18-36 months) are major deployment bottlenecks."
+    ],
+    "source_files": [
+      "lfp_utility_storage.txt",
+      "iron_air_multiday.txt",
+      "pumped_hydro_legacy.txt",
+      "sodium_ion_emerging.txt",
+      "grid_interconnection_bottlenecks.txt"
+    ]
+  },
+  {
+    "id": "topic_02",
+    "title": "Urban Heat Island Mitigation Strategies",
+    "prompt": "Evaluate cool roofs, urban tree canopies, permeable pavements, and district cooling as urban heat island interventions, including cooling impact, costs, and equity/maintenance trade-offs.",
+    "key_facts": [
+      "Urban centers can be 2 to 5 degrees Celsius warmer than surrounding rural areas during the day and up to 7 degrees warmer at night.",
+      "High-albedo cool roofs (reflectance 0.65-0.85) cut rooftop surface temps by 20-30 C and reduce building cooling energy by 10-20%.",
+      "Urban tree canopies lower local pedestrian air temperatures by 1 to 3 C via shading and evapotranspiration but take 10-15 years to mature.",
+      "Permeable and cool pavements reduce surface temperatures by 5-12 C and manage stormwater, though vacuum-sweeping maintenance is required to prevent clogging.",
+      "District cooling centralizes chillers for 20-35% higher efficiency than standalone units, but requires dense urban corridors and high upfront piping capex."
+    ],
+    "source_files": [
+      "cool_roofs_albedo.txt",
+      "urban_tree_canopy.txt",
+      "permeable_cool_pavements.txt",
+      "district_cooling_networks.txt",
+      "heat_equity_governance.txt"
+    ]
+  },
+  {
+    "id": "topic_03",
+    "title": "Modern PostgreSQL Indexing & Query Optimization",
+    "prompt": "Analyze PostgreSQL B-tree, GIN/GiST, BRIN, and partial/covering indexes, detailing when each excels, memory/storage trade-offs, and how MVCC vacuuming affects write-heavy tables.",
+    "key_facts": [
+      "B-tree is the default general-purpose index supporting equality, range, and ORDER BY queries with O(log N) lookup.",
+      "GIN indexes excel at multi-valued types (JSONB, arrays, full-text tsvector) via inverted lists, at the cost of slower writes mitigated by fastupdate pending lists.",
+      "BRIN stores min/max summaries per block range (default 128 pages), using up to 99% less disk space than B-tree on append-only time-series tables.",
+      "Partial indexes (WHERE clause) and covering indexes (INCLUDE) shrink index size and enable index-only scans when the visibility map is current.",
+      "PostgreSQL MVCC creates dead tuples on UPDATE/DELETE; HOT updates avoid index writes when indexed columns don't change, and autovacuum prevents bloat."
+    ],
+    "source_files": [
+      "btree_fundamentals.txt",
+      "gin_gist_specialized.txt",
+      "brin_timeseries.txt",
+      "partial_covering_indexes.txt",
+      "mvcc_vacuum_bloat.txt"
+    ]
+  },
+  {
+    "id": "topic_04",
+    "title": "High-Speed Rail vs Short-Haul Aviation",
+    "prompt": "Compare high-speed rail (HSR) and short-haul commercial aviation across energy efficiency, door-to-door travel time, infrastructure capital cost, modal shift evidence, and policy levers.",
+    "key_facts": [
+      "Electric HSR consumes roughly 15-35 g CO2/passenger-km on low-carbon grids versus 130-250 g CO2/passenger-km for short-haul flights under 800 km.",
+      "HSR typically beats aviation on door-to-door time for corridors under 600-800 km (under 3-3.5 hours rail time) due to city-center stations and minimal security wait.",
+      "HSR construction costs vary widely: $15-$25M/km in Spain/China, $30-$50M/km in France/Japan, and $80-$150M+/km in the US/UK due to tunneling and land acquisition.",
+      "Case studies (Paris-Lyon, Madrid-Barcelona, Tokyo-Osaka) show HSR captures 65-85% of the rail-air market once rail times drop below 3 hours.",
+      "Policy levers include short-haul flight bans where fast rail exists (e.g., France 2.5-hour rule), slot reallocation at congested hubs, and carbon pricing."
+    ],
+    "source_files": [
+      "emissions_energy_comparison.txt",
+      "door_to_door_time.txt",
+      "infrastructure_capex.txt",
+      "modal_shift_cases.txt",
+      "policy_levers_integration.txt"
+    ]
+  },
+  {
+    "id": "topic_05",
+    "title": "Vertical Farming & Controlled-Environment Agriculture",
+    "prompt": "Assess indoor vertical farming across LED/energy efficiency, hydroponic/aeroponic water use, crop viability, unit economics, and supply-chain resilience.",
+    "key_facts": [
+      "Modern horticultural LEDs reach 2.8-3.5 umol/J, yet lighting and HVAC still account for 25-40% of vertical farm operating costs.",
+      "Hydroponic and aeroponic recirculating systems cut water consumption by 90-95% and eliminate agricultural runoff compared with open-field farming.",
+      "Unit economics currently work mainly for fast-cycling, high-margin leafy greens, herbs, and microgreens, not staple calories like wheat, rice, or corn.",
+      "High capex ($2,000-$4,000 per square meter of growing space) and labor costs drove a wave of 2023-2025 bankruptcies among over-leveraged startups.",
+      "Vertical farms offer year-round local supply, 1-2 day post-harvest freshness, and insulation from droughts, but depend on clean, low-cost electricity."
+    ],
+    "source_files": [
+      "led_energy_physics.txt",
+      "hydroponics_water_use.txt",
+      "crop_viability_limits.txt",
+      "unit_economics_shakeout.txt",
+      "supply_chain_resilience.txt"
+    ]
+  },
+  {
+    "id": "topic_06",
+    "title": "Memory-Safe Systems Programming",
+    "prompt": "Compare Rust, hardened C++, and garbage-collected languages (Go/Java) for systems programming, examining vulnerability data, performance trade-offs, FFI migration, and engineering adoption costs.",
+    "key_facts": [
+      "Industry analyses from Microsoft, Google Chrome, and Android attribute roughly 65-70% of high-severity security vulnerabilities in C/C++ codebases to memory safety bugs.",
+      "Rust enforces spatial and temporal memory safety at compile time via ownership and borrow checking with zero garbage-collection pause overhead.",
+      "Hardened C++ (smart pointers, bounds-checked spans, sanitizers, Safe C++ profiles) improves legacy codebases incrementally without full rewrites, though temporal safety remains incomplete.",
+      "Go and Java achieve memory safety with garbage collection, offering faster onboarding and simpler concurrency, at the cost of higher memory overhead and tail-latency GC pauses.",
+      "Incremental migration via C-ABI FFI boundaries (e.g., Android binder/Bluetooth, Linux kernel drivers) reduces rewrite risk, while steep Rust learning curves (3-6 months) and slower compile times raise adoption costs."
+    ],
+    "source_files": [
+      "vulnerability_evidence.txt",
+      "rust_ownership_model.txt",
+      "hardened_cpp_evolution.txt",
+      "gc_languages_tradeoffs.txt",
+      "ffi_migration_strategy.txt"
+    ]
+  },
+  {
+    "id": "topic_07",
+    "title": "Municipal Water Desalination & Reuse",
+    "prompt": "Compare seawater reverse osmosis desalination and potable municipal water reuse across energy consumption, brine management, capital/operating costs, public acceptance, and drought resilience.",
+    "key_facts": [
+      "Modern seawater reverse osmosis (SWRO) uses 3.0-4.0 kWh per cubic meter (down from >10 kWh/m3 in the 1970s) thanks to energy recovery devices.",
+      "SWRO produces roughly 1.2-1.5 liters of hypersaline brine per liter of freshwater; poorly dispersed brine harms benthic marine ecosystems.",
+      "Potable water reuse (treating municipal wastewater via microfiltration, RO, and UV-AOP) consumes 0.8-1.5 kWh/m3—less than half the energy of SWRO.",
+      "Delivered water costs run roughly $0.80-$1.80/m3 for large SWRO plants vs $0.50-$1.10/m3 for indirect potable reuse, with inland transport adding major pumping costs.",
+      "Public acceptance (the yuck factor) and strict multi-barrier regulatory permitting remain key hurdles for direct potable reuse, though Orange County and Singapore demonstrate long-term safety."
+    ],
+    "source_files": [
+      "swro_energy_efficiency.txt",
+      "brine_environmental_impact.txt",
+      "potable_water_reuse.txt",
+      "water_economics_pumping.txt",
+      "public_acceptance_drought.txt"
+    ]
+  },
+  {
+    "id": "topic_08",
+    "title": "Distributed Consensus Protocols in Practice",
+    "prompt": "Compare Raft and Paxos variants in production distributed systems, covering quorum math, leader bottlenecks, WAN latency, split-brain prevention, and operational failure modes.",
+    "key_facts": [
+      "Both Raft and Multi-Paxos require a strict majority quorum (floor(N/2)+1, e.g., 3 of 5 nodes) to commit writes and tolerate f=(N-1)/2 crash failures.",
+      "Raft decomposes consensus into leader election, log replication, and safety with a strong single leader, prioritizing understandability over protocol flexibility.",
+      "Single-leader replication simplifies linearizability but creates a leader throughput bottleneck and requires at least 1 WAN round-trip (RTT) to a majority for writes.",
+      "Split-brain is prevented by monotonically increasing term/ballot numbers and quorum intersection, though clock drift can break naive leader-lease reads.",
+      "Production systems (etcd, CockroachDB, TiKV) shard state into thousands of Multi-Raft groups and battle real-world failures like asymmetric network partitions, slow disks (fsync stalls), and membership-change bugs."
+    ],
+    "source_files": [
+      "quorum_math_safety.txt",
+      "raft_vs_multipaxos.txt",
+      "leader_bottleneck_wan.txt",
+      "multiraft_sharding.txt",
+      "operational_failure_modes.txt"
+    ]
+  },
+  {
+    "id": "topic_09",
+    "title": "Precision Fermentation for Alternative Proteins",
+    "prompt": "Evaluate precision fermentation for dairy and egg proteins, covering microbial bioreactor production, cost curves, sensory/functional performance, regulatory approval, and scale-up bottlenecks.",
+    "key_facts": [
+      "Precision fermentation programs yeast or fungi (e.g., Trichoderma, Komagataella) to secrete animal-identical proteins like whey (beta-lactoglobulin), casein, or ovalbumin without livestock.",
+      "Production costs have dropped from >$100/kg in early pilots toward $15-$30/kg at demonstration scale, still above commodity dairy whey ($5-$10/kg) until titers reach >40-50 g/L.",
+      "Animal-free whey and ovalbumin match foaming, whipping, and melting properties that plant proteins struggle to replicate, while retaining allergenicity (milk/egg allergens).",
+      "US FDA GRAS no-questions letters and Singapore SFA approvals have cleared early products, whereas EU EFSA novel-food reviews typically take 18-36 months.",
+      "Global food-grade stainless-steel bioreactor capacity (100,000+ L tanks), downstream purification costs, and sugar feedstock prices remain the primary scale-up bottlenecks."
+    ],
+    "source_files": [
+      "microbial_bioreactors.txt",
+      "cost_curves_titers.txt",
+      "sensory_functional_profile.txt",
+      "regulatory_pathways.txt",
+      "scaleup_capacity_bottlenecks.txt"
+    ]
+  },
+  {
+    "id": "topic_10",
+    "title": "Low-Earth Orbit Satellite Constellations",
+    "prompt": "Analyze Low-Earth Orbit (LEO) broadband constellations versus geostationary (GEO) satellites, covering latency, launch economics, optical inter-satellite links, orbital debris/astronomy, and rural broadband affordability.",
+    "key_facts": [
+      "LEO constellations orbit at 340-1,200 km, achieving 25-50 ms round-trip latency versus 550-700 ms for GEO satellites at 35,786 km.",
+      "Reusable rockets have cut LEO launch costs from >$10,000/kg to roughly $1,500-$3,000/kg, making constellations of thousands of 250-800 kg satellites economically viable.",
+      "Optical inter-satellite links (laser links) route traffic in vacuum (30-45% faster than glass fiber) and serve oceans/poles without local ground gateways.",
+      "Dense LEO shells raise collision-avoidance maneuver rates, Kessler-syndrome debris concerns, atmospheric alumina from 5-year deorbit burnups, and light streaks in optical astronomy.",
+      "User terminal hardware ($300-$600, often subsidized) and $50-$120/month subscriptions remain expensive for low-income rural households compared with fiber where population density justifies trenching."
+    ],
+    "source_files": [
+      "leo_vs_geo_latency.txt",
+      "launch_economics_phased_array.txt",
+      "optical_inter_satellite_links.txt",
+      "orbital_debris_astronomy.txt",
+      "rural_broadband_affordability.txt"
+    ]
+  },
+  {
+    "id": "topic_11",
+    "title": "Heat Pumps in Cold Climates",
+    "prompt": "Evaluate cold-climate air-source heat pumps (ccASHPs) for residential heating, covering inverter compressors, COP performance below freezing, refrigerants, electrical panel upgrades, and utility bill payback.",
+    "key_facts": [
+      "Cold-climate inverter heat pumps with vapor injection maintain 70-100% of rated heating capacity at -15 C (5 F) and operate down to -25 C to -30 C.",
+      "Coefficient of Performance (COP) averages 2.5-3.5 over a winter season and 1.7-2.2 at -15 C, still beating electric resistance heating (COP 1.0) by roughly 2x.",
+      "Low-GWP refrigerants like R-32 (GWP 675) and R-290/propane (GWP 3) are replacing R-410A (GWP 2,088), introducing mild-to-high flammability safety rules.",
+      "Retrofitting older 100-amp homes can require $2,000-$5,000 electrical panel upgrades unless load-management devices or dual-fuel hybrids are used.",
+      "Operating-cost savings depend strongly on the local electricity-to-gas price ratio (spark spread): heat pumps save money vs oil/propane/electric resistance immediately, but may cost more to run than cheap natural gas where electricity exceeds ~3x gas per kWh."
+    ],
+    "source_files": [
+      "inverter_vapor_injection.txt",
+      "cop_subzero_performance.txt",
+      "refrigerants_gwp_transition.txt",
+      "electrical_panel_retrofits.txt",
+      "utility_rates_payback.txt"
+    ]
+  },
+  {
+    "id": "topic_12",
+    "title": "Container Security & Linux Isolation",
+    "prompt": "Compare standard Linux containers (namespaces/cgroups + seccomp) against gVisor user-space kernels and Firecracker microVMs, covering attack surfaces, performance overhead, and supply-chain hardening.",
+    "key_facts": [
+      "Standard Linux containers share the host OS kernel; namespaces isolate visibility and cgroups limit resources, but a kernel vulnerability can enable container escape.",
+      "Seccomp-BPF, AppArmor/SELinux, non-root execution, and read-only root filesystems shrink standard container attack surface with near-zero CPU overhead.",
+      "gVisor intercepts application syscalls in a Go user-space kernel (Sentry), blocking direct host-kernel exposure at the cost of 10-40% overhead on syscall- and I/O-heavy workloads.",
+      "Firecracker microVMs provide hardware virtualization (KVM) with dedicated guest kernels, booting in ~125 ms with ~5 MB memory overhead per VM.",
+      "Runtime isolation does not stop compromised images; supply-chain security requires minimal distroless images, SBOMs, image signing (Sigstore/Cosign), and vulnerability scanning."
+    ],
+    "source_files": [
+      "linux_namespaces_cgroups.txt",
+      "seccomp_capabilities_hardening.txt",
+      "gvisor_userspace_kernel.txt",
+      "firecracker_microvms.txt",
+      "supply_chain_sbom_signing.txt"
+    ]
+  },
+  {
+    "id": "topic_13",
+    "title": "Autonomous Freight & Warehouse Robotics",
+    "prompt": "Evaluate autonomous mobile robots (AMRs) in warehouses and autonomous freight trucks, covering AMR vs AGV flexibility, fleet orchestration, highway/yard autonomy, labor ergonomics, and ROI/failure recovery.",
+    "key_facts": [
+      "AMRs use onboard LiDAR/cameras and SLAM to navigate dynamically around obstacles, unlike legacy AGVs restricted to fixed magnetic tapes or floor tracks.",
+      "Warehouse goods-to-person AMR fleets can boost pick productivity by 2x to 3x (200-400 picks/hour vs 70-100 manual) while cutting worker walking from 10-15 km/shift to near zero.",
+      "Fleet orchestration software must prevent deadlocks, manage charging windows, and balance slotting congestion; poor WMS integration is a frequent failure point.",
+      "Autonomous freight faces a sharp split: closed-loop yard tractors and fixed hub-to-hub Sunbelt highway lanes are commercializing first, while urban last-mile and winter weather remain hard.",
+      "Warehouse AMR payback typically runs 18-36 months (or via Robotics-as-a-Service opex), whereas exception handling (dropped cartons, jammed totes) still relies heavily on human associates."
+    ],
+    "source_files": [
+      "amr_vs_agv_navigation.txt",
+      "fleet_orchestration_wms.txt",
+      "autonomous_freight_highways.txt",
+      "labor_ergonomics_safety.txt",
+      "roi_raas_failure_recovery.txt"
+    ]
+  },
+  {
+    "id": "topic_14",
+    "title": "Solid-State Batteries for Electric Vehicles",
+    "prompt": "Assess all-solid-state and semi-solid-state batteries for EVs, comparing sulfide vs oxide electrolytes, lithium-metal dendrite challenges, energy density/fast-charging gains, manufacturing yield, and realistic commercialization timelines.",
+    "key_facts": [
+      "Replacing flammable liquid organic electrolytes with solid electrolytes enables lithium-metal anodes, targeting 350-500 Wh/kg cell energy density (vs 170-280 Wh/kg for LFP/NMC) and 10-15 minute fast charging.",
+      "Sulfide electrolytes offer liquid-like ionic conductivity (~10 mS/cm) and malleable pressing, but react with moisture to emit toxic H2S gas, requiring ultra-dry rooms.",
+      "Oxide ceramics (e.g., LLZO) are chemically stable and non-flammable, but brittle with high interfacial resistance and high sintering temperatures (>1,000 C).",
+      "Lithium dendrites can still penetrate solid electrolytes along grain boundaries at high charging currents, requiring high external stack pressure (often 1-5 MPa) to maintain contact.",
+      "Mass automotive commercialization of true all-solid-state EVs is widely projected for 2028-2032 (low-volume luxury pilots first), while semi-solid/gel batteries serve as a 2025-2027 bridge."
+    ],
+    "source_files": [
+      "energy_density_fast_charge.txt",
+      "sulfide_vs_oxide_electrolytes.txt",
+      "dendrites_stack_pressure.txt",
+      "manufacturing_yield_cost.txt",
+      "commercialization_timelines.txt"
+    ]
+  },
+  {
+    "id": "topic_15",
+    "title": "Open-Weight Local LLM Quantization & Inference",
+    "prompt": "Analyze post-training quantization (GGUF K-quants, AWQ/GPTQ) and local LLM inference performance, covering memory-bandwidth bottlenecks, KV-cache growth, perplexity vs task accuracy, and CPU vs GPU serving economics.",
+    "key_facts": [
+      "Autoregressive token generation (decode) is overwhelmingly memory-bandwidth bound, requiring reading nearly all model weights from RAM/VRAM per generated token.",
+      "4-bit post-training quantization (e.g., GGUF Q4_K_M, AWQ) cuts a 7B-8B model from ~15 GB (FP16) to ~4.5-5 GB with minimal perplexity loss (~0.1-0.3 PPL) and ~2x-3x decode speedup.",
+      "Aggressive 2-bit or 3-bit quantization causes sharp reasoning, coding, and instruction-following degradation even when raw perplexity rises modestly.",
+      "KV-cache grows linearly with context length and batch size, becoming a major memory bottleneck at 32k-128k contexts unless mitigated by Grouped-Query Attention (GQA) or KV-cache quantization.",
+      "CPU-only inference (e.g., 40-80 GB/s DDR4/DDR5) yields ~5-15 tok/s for 7B Q4 models, whereas consumer GPUs (500-1,000 GB/s VRAM like RTX 4090) hit 80-150+ tok/s and dramatically lower cost per million tokens at high concurrency."
+    ],
+    "source_files": [
+      "memory_bandwidth_decode.txt",
+      "gguf_kquants_awq.txt",
+      "perplexity_vs_task_accuracy.txt",
+      "kv_cache_context_limits.txt",
+      "cpu_vs_gpu_serving_economics.txt"
+    ]
+  }
+]

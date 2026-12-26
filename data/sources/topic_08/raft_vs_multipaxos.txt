@@ -1,0 +1,11 @@
+Raft vs Multi-Paxos: Design Philosophy and Protocol Trade-Offs
+
+Leslie Lamport's original Single-Decree Paxos proved how to reach consensus on one value, but left multi-entry log replication, membership changes, and log compaction under-specified, forcing engineers building systems like Google's Chubby and Spanner to invent bespoke Multi-Paxos extensions. Ongaro and Ousterhout designed Raft specifically for understandability by decomposing consensus into three cleanly separated subproblems: leader election, log replication, and safety.
+
+Raft enforces a "strong leader" invariant: log entries flow strictly from leader to followers, and a candidate can win an election only if its log is at least as up-to-date as a majority of nodes. This eliminates the need for a new leader to pull missing entries from followers during recovery, making Raft simpler to implement and verify.
+
+Multi-Paxos relaxes that constraint: any node can win an election and then repair log gaps during a Phase-1 recovery pass, and out-of-order log slots can be committed concurrently. Variants such as Flexible Paxos decouple election and replication quorum sizes (requiring only that they intersect), while leaderless protocols like EPaxos allow any replica to commit non-conflicting commands in 1 WAN round-trip without routing through a single leader—at the cost of significantly higher implementation complexity and tail-latency variance under contention.
+
+Formal verification has played a decisive role in making both Raft and Paxos production-ready. TLA+ specifications and Jepsen fault-injection testing uncovered subtle edge cases in early real-world implementations—such as Raft's Figure 8 safety rule (forbidding a leader from directly committing log entries from previous terms purely by counting replicas, requiring it to commit a current-term entry first).
+
+Modern consensus engineering increasingly recognizes that Raft and Multi-Paxos are closer cousins than early debates suggested: both exchange nearly identical message patterns in steady state (1 RTT from leader to majority), and production Raft engines (like etcd/raft and CockroachDB's Pebble/Raft stack) adopt Paxos-inspired optimizations such as pipelined AppendEntries, batching, and asynchronous disk writes to maximize throughput.

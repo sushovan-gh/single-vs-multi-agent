@@ -1,0 +1,11 @@
+Orbital Congestion, Atmospheric Burnup, and Optical Astronomy
+
+Launching tens of thousands of satellites into crowded 400-to-600 km shells creates real space-sustainability externalities. Active LEO fleets now execute tens of thousands of automated collision-avoidance maneuvers every six months to dodge dead rocket bodies, legacy fragments, and neighboring constellations. While low-altitude shells naturally decay within 5 years (reducing long-lived Kessler-syndrome debris risks compared with 1,000 km orbits), a single catastrophic collision could still scatter thousands of lethal trackable and untrackable fragments across crossing orbits.
+
+Re-entry chemistry has emerged as a newer atmospheric concern: burning up thousands of aluminum-rich satellites per decade injects fine aluminum oxide (alumina) nanoparticles into the mesosphere and stratosphere, where atmospheric scientists are actively investigating potential catalytic ozone-depletion effects.
+
+Ground-based astronomy also suffers. Sunlit LEO satellites leave bright streaks across wide-field optical survey telescopes (such as the Vera C. Rubin Observatory) during twilight hours, while unintended electromagnetic leakage from satellite electronics can interfere with sensitive radio astronomy bands. Darkened dielectric mirror coatings and attitude-tilting mitigations have dimmed satellites by roughly 1 to 2 magnitudes, reducing naked-eye visibility but not fully eliminating streaks in deep-exposure scientific imaging.
+
+Regulatory agencies are tightening space-traffic rules in response to mega-constellation growth. The U.S. Federal Communications Commission (FCC) shortened the mandatory post-mission deorbit rule for LEO satellites from 25 years down to 5 years, and international bodies are pushing for standardized automated ephemeris sharing so rival constellations do not execute contradictory avoidance burns.
+
+Long-term orbital sustainability also requires reliable propulsion redundancy: if even 2 to 3 percent of a 10,000-satellite fleet suffers dead-on-orbit failures above 600 km, hundreds of uncontrollable multi-hundred-kilogram hulks would drift through active shells for decades unless removed by active debris-removal servicing missions.

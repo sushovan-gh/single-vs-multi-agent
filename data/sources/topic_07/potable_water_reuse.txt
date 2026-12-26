@@ -1,0 +1,11 @@
+Potable Municipal Water Reuse: Treatment Trains and Energy Advantage
+
+Municipal wastewater effluent contains less than 1,000 mg/L of dissolved solids—roughly 35 times less salty than seawater. Recycling that effluent into drinking-water quality via advanced water purification requires far lower osmotic pressure and consumes only 0.8 to 1.5 kWh per cubic meter, less than half the energy of SWRO.
+
+Proven potable reuse facilities employ a "multi-barrier" treatment train: secondary-treated wastewater passes through microfiltration or ultrafiltration to remove suspended solids and bacteria, then low-pressure reverse osmosis (10 to 15 bar) to strip dissolved salts, pharmaceuticals, and PFAS, followed by ultraviolet light with hydrogen peroxide (UV-AOP) to destroy trace organic compounds and viruses.
+
+Two deployment models exist. Indirect Potable Reuse (IPR) injects purified water into groundwater aquifers or surface reservoirs for months of environmental buffering before conventional drinking-water treatment—exemplified by California's Orange County Groundwater Replenishment System (130 million gallons per day) and Singapore's NEWater program. Direct Potable Reuse (DPR) pipes purified water straight into drinking-water distribution or water treatment plants without an environmental buffer, cutting pipeline costs in inland cities while requiring real-time pathogen monitoring and rapid automated diversion controls.
+
+Water-quality telemetry from Orange County's Groundwater Replenishment System and Singapore's NEWater plants consistently shows that multi-barrier purified water is actually cleaner—lower in dissolved salts, nitrates, microplastics, and trace pharmaceuticals—than conventional river or snowmelt drinking water. In fact, RO-purified water is so pure that operators must remineralize it with calcium and lime to prevent corrosion of municipal distribution pipes.
+
+One operational challenge shared by potable reuse plants is managing RO concentrate (brine) from inland wastewater recycling. Although wastewater RO concentrate is far less salty than seawater brine (roughly 4,000 to 8,000 mg/L), it concentrates nitrates, PFAS, and organic micropollutants, requiring careful disposal or advanced oxidation before environmental discharge.
