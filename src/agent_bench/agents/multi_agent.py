@@ -134,7 +134,7 @@ def build_multi_agent_graph(
         if not plan.get("search_queries"):
             plan["search_queries"] = [state["topic_title"]]
         trace = list(state.get("node_trace", []))
-        trace.append({"node": "planner", "queries": plan.get("search_queries", [])})
+        trace.append({"node": "planner", "queries": plan.get("search_queries", []), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
         return {"plan": plan, "node_trace": trace}
 
     def researcher_node(state: MultiAgentState) -> MultiAgentState:
@@ -185,7 +185,7 @@ def build_multi_agent_graph(
         )
         tracker.record(resp)
         trace = list(state.get("node_trace", []))
-        trace.append({"node": "researcher", "docs_read": len(doc_blocks)})
+        trace.append({"node": "researcher", "docs_read": len(doc_blocks), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
         return {"research_notes": resp.content, "node_trace": trace}
 
     def writer_node(state: MultiAgentState) -> MultiAgentState:
@@ -220,7 +220,7 @@ def build_multi_agent_graph(
         tracker.record(resp)
         toolkit.write_summary(resp.content)
         trace = list(state.get("node_trace", []))
-        trace.append({"node": "writer", "revision": revision_num, "chars": len(resp.content)})
+        trace.append({"node": "writer", "revision": revision_num, "chars": len(resp.content), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
         return {"draft_summary": resp.content, "node_trace": trace}
 
     def critic_node(state: MultiAgentState) -> MultiAgentState:
@@ -264,7 +264,7 @@ def build_multi_agent_graph(
         next_revisions = revisions + 1 if verdict == "REVISE" and revisions < config.multi_max_revisions else revisions
 
         trace = list(state.get("node_trace", []))
-        trace.append({"node": "critic", "verdict": verdict, "issues": issues})
+        trace.append({"node": "critic", "verdict": verdict, "issues": issues, "feedback": feedback, "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
         return {
             "critic_verdict": verdict,
             "critic_feedback": feedback,

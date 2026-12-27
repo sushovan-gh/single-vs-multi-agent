@@ -1,2 +1,0 @@
-topic_id,topic_title,architecture,quality_score,faithfulness,citation_accuracy,coverage,latency_s,total_tokens_generated,prompt_tokens,llm_calls,docs_read_count,valid_citations_count,invalid_citations_count,word_count,revisions,success,failure_reasons
-topic_01,Grid-Scale Battery Storage Technologies,single,1.0,0.0,0.0,0.0,436.42,462,10615,6,4,0,0,0,0,False,too_short (0 words < 80); insufficient_valid_citations (0 < 3)

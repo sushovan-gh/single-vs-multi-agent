@@ -61,34 +61,50 @@ def run_single_agent(
     tracker = UsageTracker()
     start_time = time.perf_counter()
 
+    user_prompt = (
+        f"Research topic: {topic_title}\n"
+        f"Task: {topic_prompt}\n\n"
+        f"Use search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
+    )
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SINGLE_SYSTEM_PROMPT},
-        {
-            "role": "user",
-            "content": (
-                f"Research topic: {topic_title}\n"
-                f"Task: {topic_prompt}\n\n"
-                f"Use search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
-            ),
-        },
+        {"role": "user", "content": user_prompt},
     ]
     tools = ResearchToolkit.ollama_tool_schemas()
 
     last_assistant_text = ""
     error_msg: str | None = None
     empty_retries = 0
+    disable_tools_next_step = False
+    llm_trace: list[dict[str, Any]] = [
+        {"event": "prompt", "system": SINGLE_SYSTEM_PROMPT, "user": user_prompt}
+    ]
 
     try:
         for step in range(1, config.single_max_steps + 1):
+            step_tools = None if disable_tools_next_step else tools
             resp = client.chat(
                 messages,
                 model=config.model,
-                tools=tools,
+                tools=step_tools,
                 temperature=config.temperature,
                 num_predict=config.single_step_num_predict,
                 num_ctx=config.num_ctx,
             )
             tracker.record(resp)
+            llm_trace.append(
+                {
+                    "event": "llm_step",
+                    "step": step,
+                    "tools_enabled": step_tools is not None,
+                    "done_reason": resp.done_reason,
+                    "eval_count": resp.eval_count,
+                    "prompt_eval_count": resp.prompt_eval_count,
+                    "latency_s": round(resp.latency_s, 3),
+                    "content": resp.content,
+                    "tool_calls": resp.tool_calls,
+                }
+            )
 
             if resp.content:
                 last_assistant_text = resp.content
@@ -99,14 +115,22 @@ def run_single_agent(
             messages.append(assistant_msg)
 
             if not resp.tool_calls:
-                # Guard against an empty turn when Ollama drops a truncated tool call.
-                if not resp.content and empty_retries == 0 and step < config.single_max_steps:
+                # Guard against an empty turn when Ollama silently drops a truncated
+                # JSON tool call (done_reason == "length"). Retrying without tool schemas
+                # lets the model emit its cited summary directly as assistant text.
+                if not resp.content and empty_retries < 2 and step < config.single_max_steps:
                     empty_retries += 1
-                    toolkit.tool_trace.append({"tool": "empty_turn_retry", "step": step})
+                    disable_tools_next_step = True
+                    toolkit.tool_trace.append(
+                        {"tool": "empty_turn_retry", "step": step, "done_reason": resp.done_reason}
+                    )
                     messages.append(
                         {
                             "role": "user",
-                            "content": "Please now submit your concise cited research summary (160-240 words) using [filename.txt] citations.",
+                            "content": (
+                                "Write your final cited research summary directly now "
+                                "(160-240 words) citing at least 3 real [filename.txt] files."
+                            ),
                         }
                     )
                     continue
@@ -165,5 +189,5 @@ def run_single_agent(
         used_write_summary_tool=used_tool,
         revisions=0,
         error=error_msg,
-        trace=list(toolkit.tool_trace),
+        trace=list(toolkit.tool_trace) + llm_trace,
     )

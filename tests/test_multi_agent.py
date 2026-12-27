@@ -67,6 +67,7 @@ def test_multi_agent_approved_first_pass(tmp_path: Path) -> None:
     assert res.revisions == 0
     assert res.total_tokens_generated == 240
     assert len(res.valid_citations) == 4
+    assert any(t.get("node") == "critic" and "output" in t for t in res.trace)
 
 
 def test_multi_agent_critic_triggers_bounded_revision(tmp_path: Path) -> None:

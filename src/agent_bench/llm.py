@@ -24,6 +24,7 @@ class LLMResponse:
     eval_count: int = 0
     prompt_eval_count: int = 0
     latency_s: float = 0.0
+    done_reason: str = ""
     raw: dict[str, Any] = field(default_factory=dict)
 
 
@@ -132,5 +133,6 @@ class OllamaClient:
             eval_count=int(data.get("eval_count") or 0),
             prompt_eval_count=int(data.get("prompt_eval_count") or 0),
             latency_s=elapsed,
+            done_reason=str(data.get("done_reason") or ""),
             raw=data,
         )

@@ -33,15 +33,15 @@ class BenchmarkConfig:
 
     # Generation caps tuned for CPU-only 7B inference: concise enough to finish
     # 15 topics cleanly while giving ample room for 180-260 word cited summaries.
-    single_step_num_predict: int = 512
+    single_step_num_predict: int = 768
     planner_num_predict: int = 160
-    researcher_num_predict: int = 360
-    writer_num_predict: int = 420
+    researcher_num_predict: int = 512
+    writer_num_predict: int = 550
     critic_num_predict: int = 160
     judge_num_predict: int = 180
 
     # Single-agent ReAct loop budget and multi-agent Critic revision budget.
-    single_max_steps: int = 7
+    single_max_steps: int = 9
     multi_max_revisions: int = 1
 
     # Success criteria: a summary must be substantive and cite at least 3
