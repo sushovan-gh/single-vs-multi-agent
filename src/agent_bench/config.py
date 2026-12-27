@@ -21,27 +21,27 @@ class BenchmarkConfig:
     model: str = os.environ.get("OLLAMA_MODEL", "qwen2.5:7b-instruct")
     judge_model: str = os.environ.get("OLLAMA_JUDGE_MODEL", "qwen2.5:7b-instruct")
 
-    # 6144 tokens comfortably fits 5 local source files (~350-500 words each)
-    # plus system instructions without silently truncating context on CPU.
-    num_ctx: int = 6144
+    # 4096 tokens fits all 5 local source files (~300 words each, ~2000 tokens)
+    # plus prompts and outputs while keeping CPU KV-cache and prefill fast.
+    num_ctx: int = 4096
     temperature: float = 0.2
     judge_temperature: float = 0.0
 
     # Generous timeout because 7B inference on CPU-only hardware can take
-    # 60-180s for long prompts or revisions.
+    # 60-240s for multi-document prompts.
     request_timeout_s: float = 600.0
 
-    # Generation caps prevent runaway loops on CPU while giving enough budget
-    # for thorough, cited research summaries.
-    single_step_num_predict: int = 640
-    planner_num_predict: int = 256
-    researcher_num_predict: int = 640
-    writer_num_predict: int = 768
-    critic_num_predict: int = 280
-    judge_num_predict: int = 320
+    # Generation caps tuned for CPU-only 7B inference: concise enough to finish
+    # 15 topics cleanly while giving ample room for 180-260 word cited summaries.
+    single_step_num_predict: int = 512
+    planner_num_predict: int = 160
+    researcher_num_predict: int = 360
+    writer_num_predict: int = 420
+    critic_num_predict: int = 160
+    judge_num_predict: int = 180
 
     # Single-agent ReAct loop budget and multi-agent Critic revision budget.
-    single_max_steps: int = 8
+    single_max_steps: int = 7
     multi_max_revisions: int = 1
 
     # Success criteria: a summary must be substantive and cite at least 3

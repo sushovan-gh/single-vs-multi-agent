@@ -19,18 +19,18 @@ from agent_bench.metrics import RunResult, evaluate_success
 from agent_bench.tools import LocalDocumentStore, ResearchToolkit
 
 SINGLE_SYSTEM_PROMPT = """You are a careful local research assistant.
-You have NO web access. You must answer strictly from the 5 local .txt source files available via your tools.
+You have NO web access. Answer strictly from the 5 local .txt source files available via your tools.
 
 Workflow:
-1. Call search_docs to find relevant files and snippets.
-2. Call read_doc on the relevant .txt files to inspect exact facts, numbers, dates, and trade-offs.
-3. Call write_summary once you have gathered enough evidence from multiple files.
+1. Call search_docs once to find relevant .txt filenames and snippets.
+2. Call read_doc on the relevant .txt files (you may invoke read_doc for multiple files in one turn).
+3. Call write_summary with your final cited research summary.
 
-Citation rules:
+Citation and length rules:
 - Cite sources inline using exact filenames in square brackets, e.g. [filename.txt].
 - Cite at least 3 distinct real source files (ideally all 5 if relevant).
 - Never invent filenames or facts not supported by the files you read.
-- Structure the summary clearly with key findings, quantitative details, and trade-offs (180-350 words).
+- Write a concise, information-dense summary (160-250 words) covering key facts, figures, and trade-offs.
 """
 
 
@@ -68,8 +68,7 @@ def run_single_agent(
             "content": (
                 f"Research topic: {topic_title}\n"
                 f"Task: {topic_prompt}\n\n"
-                f"Available source directory contains 5 local .txt files. "
-                f"Use search_docs and read_doc, then submit your final cited summary with write_summary."
+                f"Use search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
             ),
         },
     ]
@@ -77,6 +76,7 @@ def run_single_agent(
 
     last_assistant_text = ""
     error_msg: str | None = None
+    empty_retries = 0
 
     try:
         for step in range(1, config.single_max_steps + 1):
@@ -99,7 +99,17 @@ def run_single_agent(
             messages.append(assistant_msg)
 
             if not resp.tool_calls:
-                # Model responded directly without invoking a tool; end loop.
+                # Guard against an empty turn when Ollama drops a truncated tool call.
+                if not resp.content and empty_retries == 0 and step < config.single_max_steps:
+                    empty_retries += 1
+                    toolkit.tool_trace.append({"tool": "empty_turn_retry", "step": step})
+                    messages.append(
+                        {
+                            "role": "user",
+                            "content": "Please now submit your concise cited research summary (160-240 words) using [filename.txt] citations.",
+                        }
+                    )
+                    continue
                 break
 
             for tc in resp.tool_calls:

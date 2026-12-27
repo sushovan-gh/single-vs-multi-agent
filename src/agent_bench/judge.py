@@ -17,7 +17,7 @@ from agent_bench.llm import ChatClient
 from agent_bench.metrics import JudgeScore, RunResult
 from agent_bench.tools import LocalDocumentStore
 
-JUDGE_SYSTEM_PROMPT = """You are an impartial, strict evaluator grading a cited research summary against 5 local source files and a list of expected key facts.
+JUDGE_SYSTEM_PROMPT = """You are an impartial, strict evaluator grading a cited research summary against 5 local source files and expected key facts.
 
 Score strictly on this 1-10 additive rubric:
 1. faithfulness (0 to 4):
@@ -27,7 +27,7 @@ Score strictly on this 1-10 additive rubric:
    - 1: Major hallucinations or contradictions.
    - 0: Empty or mostly fabricated.
 2. citation_accuracy (0 to 3):
-   - 3: Claims are properly attributed to real [filename.txt] sources, covering >= 4 real files with zero fabricated filenames.
+   - 3: Claims properly attributed to real [filename.txt] sources covering >= 4 real files with zero fabricated filenames.
    - 2: Mostly accurate citations covering 3 real files, or minor attribution slips.
    - 1: Sparse citations (<3 real files) or inaccurate attribution.
    - 0: Missing citations or fabricated filenames.
@@ -37,15 +37,15 @@ Score strictly on this 1-10 additive rubric:
    - 1: Superficial coverage; misses many key facts.
    - 0: Off-topic or empty.
 
-overall MUST equal faithfulness + citation_accuracy + coverage (clamped to 1..10 if summary is non-empty, or 1 if empty).
+overall MUST equal faithfulness + citation_accuracy + coverage (clamped 1..10).
 
 Return valid JSON only:
 {
-  "faithfulness": <number 0-4>,
-  "citation_accuracy": <number 0-3>,
-  "coverage": <number 0-3>,
-  "overall": <number 1-10>,
-  "rationale": "<2-3 sentences explaining exact strengths and flaws>"
+  "faithfulness": <0-4>,
+  "citation_accuracy": <0-3>,
+  "coverage": <0-3>,
+  "overall": <1-10>,
+  "rationale": "<2 concise sentences explaining strengths and flaws>"
 }"""
 
 
@@ -98,12 +98,12 @@ def judge_summary(
             raw_output="",
         )
 
-    # Provide concise source excerpts (up to 900 chars per file) so all 5 files
-    # plus key facts and the candidate summary fit comfortably in num_ctx.
+    # Concise source excerpts (750 chars/file) keep judge prefill fast on CPU
+    # while supplying all core numbers and claims alongside key_facts.
     source_sections: list[str] = []
     for fname in store.filenames:
         text = store.read_doc(fname)
-        excerpt = text[:1100] + ("..." if len(text) > 1100 else "")
+        excerpt = text[:750] + ("..." if len(text) > 750 else "")
         source_sections.append(f"--- {fname} ---\n{excerpt}")
 
     facts_block = "\n".join(f"- {f}" for f in key_facts)
@@ -135,7 +135,6 @@ def judge_summary(
     cite = _clamp(parsed.get("citation_accuracy"), 0.0, 3.0, 1.5)
     cov = _clamp(parsed.get("coverage"), 0.0, 3.0, 1.5)
 
-    # Enforce rubric sum consistency so overall cannot drift from sub-scores.
     computed_overall = max(1.0, min(10.0, round(faith + cite + cov, 2)))
     rationale = str(parsed.get("rationale") or "No rationale returned.").strip()
 
