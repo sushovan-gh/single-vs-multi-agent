@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_04",
+  "topic_title": "High-Speed Rail vs Short-Haul Aviation",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 768.478,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 178,
+  "llm_calls": 1,
+  "docs_read": [
+    "emissions_energy_comparison.txt",
+    "door_to_door_time.txt",
+    "policy_levers_integration.txt",
+    "modal_shift_cases.txt",
+    "infrastructure_capex.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "High-Speed Rail vs Short-Haul Aviation",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "emissions_energy_comparison.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "door_to_door_time.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "policy_levers_integration.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "modal_shift_cases.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "infrastructure_capex.txt",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_12",
+  "topic_title": "Container Security & Linux Isolation",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 846.593,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 192,
+  "llm_calls": 1,
+  "docs_read": [
+    "linux_namespaces_cgroups.txt",
+    "supply_chain_sbom_signing.txt",
+    "seccomp_capabilities_hardening.txt",
+    "firecracker_microvms.txt",
+    "gvisor_userspace_kernel.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Container Security & Linux Isolation",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "linux_namespaces_cgroups.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "supply_chain_sbom_signing.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "seccomp_capabilities_hardening.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "firecracker_microvms.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gvisor_userspace_kernel.txt",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_13",
+  "topic_title": "Autonomous Freight & Warehouse Robotics",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 974.738,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 193,
+  "llm_calls": 1,
+  "docs_read": [
+    "autonomous_freight_highways.txt",
+    "amr_vs_agv_navigation.txt",
+    "roi_raas_failure_recovery.txt",
+    "labor_ergonomics_safety.txt",
+    "fleet_orchestration_wms.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Autonomous Freight & Warehouse Robotics",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "autonomous_freight_highways.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "amr_vs_agv_navigation.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "roi_raas_failure_recovery.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "labor_ergonomics_safety.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "fleet_orchestration_wms.txt",
+      "ok": true
+    }
+  ]
+}

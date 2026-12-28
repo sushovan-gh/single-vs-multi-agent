@@ -1,0 +1,206 @@
+{
+  "topic_id": "topic_08",
+  "topic_title": "Distributed Consensus Protocols in Practice",
+  "architecture": "single",
+  "summary": "Distributed consensus protocols like Raft and Paxos are crucial for ensuring fault-tolerance and safety in production systems. Both protocols rely on majority quorum intersection to ensure safety, with Raft and Paxos using monotonically increasing epoch identifiers\u2014called 'terms' in Raft and 'ballot numbers' in Paxos\u2014to prevent stale proposals and ensure safety even during network partitions [quorum_math_safety.txt]. Raft enforces a 'strong leader' invariant, simplifying implementation and verification, while Multi-Paxos relaxes this constraint, allowing any node to win an election and repair log gaps during recovery [raft_vs_multipaxos.txt]. However, real-world operational challenges such as asymmetric network partitions and slow disks can trigger cascading leader churn and cluster outages. Pre-Vote and CheckQuorum extensions, along with dedicated low-latency storage and automated membership transitions, are essential for mitigating these risks [operational_failure_modes.txt]. Geo-distributed systems like CockroachDB and Spanner use placement optimizations to minimize WAN latency and ensure consistent reads, while leaderless protocols like EPaxos offer lower latency but at the cost of increased complexity [leader_bottleneck_wan.txt]. Formal verification and chaos engineering are critical for ensuring the robustness and reliability of consensus systems in production environments.",
+  "latency_s": 784.411,
+  "total_tokens_generated": 422,
+  "prompt_tokens": 10346,
+  "llm_calls": 6,
+  "docs_read": [
+    "quorum_math_safety.txt",
+    "leader_bottleneck_wan.txt",
+    "raft_vs_multipaxos.txt",
+    "operational_failure_modes.txt"
+  ],
+  "valid_citations": [
+    "quorum_math_safety.txt",
+    "raft_vs_multipaxos.txt",
+    "operational_failure_modes.txt",
+    "leader_bottleneck_wan.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 4,
+  "word_count": 176,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately covers the key facts about quorum math, leader bottlenecks, operational failure modes, and the trade-offs between Raft and Multi-Paxos. However, it does not explicitly mention WAN latency and split-brain prevention, which are important dimensions. Citations are mostly accurate but one source is missing.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately covers the key facts about quorum math, leader bottlenecks, operational failure modes, and the trade-offs between Raft and Multi-Paxos. However, it does not explicitly mention WAN latency and split-brain prevention, which are important dimensions. Citations are mostly accurate but one source is missing.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Raft Paxos consensus production distributed systems quorum math leader bottlenecks WAN latency split-brain prevention operational failure modes",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "quorum_math_safety.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "leader_bottleneck_wan.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "raft_vs_multipaxos.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "operational_failure_modes.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 1402
+    },
+    {
+      "event": "prompt",
+      "system": "You are a careful local research assistant.\nYou have NO web access. Answer strictly from the 5 local .txt source files available via your tools.\n\nWorkflow:\n1. Call search_docs once to find relevant .txt filenames and snippets.\n2. Call read_doc on the relevant .txt files (you may invoke read_doc for multiple files in one turn).\n3. Call write_summary with your final cited research summary.\n\nCitation and length rules:\n- Cite sources inline using exact filenames in square brackets, e.g. [filename.txt].\n- Cite at least 3 distinct real source files (ideally all 5 if relevant).\n- Never invent filenames or facts not supported by the files you read.\n- Write a concise, information-dense summary (160-250 words) covering key facts, figures, and trade-offs.\n",
+      "user": "Research topic: Distributed Consensus Protocols in Practice\nTask: Compare Raft and Paxos variants in production distributed systems, covering quorum math, leader bottlenecks, WAN latency, split-brain prevention, and operational failure modes.\n\nUse search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
+    },
+    {
+      "event": "llm_step",
+      "step": 1,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "prompt_eval_count": 523,
+      "latency_s": 55.474,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_0ww3q0cz",
+          "function": {
+            "index": 0,
+            "name": "search_docs",
+            "arguments": {
+              "query": "Raft Paxos consensus production distributed systems quorum math leader bottlenecks WAN latency split-brain prevention operational failure modes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 2,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 964,
+      "latency_s": 31.442,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_hlgd805i",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "quorum_math_safety.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 3,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 1493,
+      "latency_s": 34.183,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_yg293o2e",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "leader_bottleneck_wan.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 4,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 1976,
+      "latency_s": 140.405,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_yyucbmd8",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "raft_vs_multipaxos.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 5,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 2471,
+      "latency_s": 39.338,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_chwlss7u",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "operational_failure_modes.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 6,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 282,
+      "prompt_eval_count": 2919,
+      "latency_s": 483.563,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_5pm1fl21",
+          "function": {
+            "index": 0,
+            "name": "write_summary",
+            "arguments": {
+              "summary": "Distributed consensus protocols like Raft and Paxos are crucial for ensuring fault-tolerance and safety in production systems. Both protocols rely on majority quorum intersection to ensure safety, with Raft and Paxos using monotonically increasing epoch identifiers\u2014called 'terms' in Raft and 'ballot numbers' in Paxos\u2014to prevent stale proposals and ensure safety even during network partitions [quorum_math_safety.txt]. Raft enforces a 'strong leader' invariant, simplifying implementation and verification, while Multi-Paxos relaxes this constraint, allowing any node to win an election and repair log gaps during recovery [raft_vs_multipaxos.txt]. However, real-world operational challenges such as asymmetric network partitions and slow disks can trigger cascading leader churn and cluster outages. Pre-Vote and CheckQuorum extensions, along with dedicated low-latency storage and automated membership transitions, are essential for mitigating these risks [operational_failure_modes.txt]. Geo-distributed systems like CockroachDB and Spanner use placement optimizations to minimize WAN latency and ensure consistent reads, while leaderless protocols like EPaxos offer lower latency but at the cost of increased complexity [leader_bottleneck_wan.txt]. Formal verification and chaos engineering are critical for ensuring the robustness and reliability of consensus systems in production environments."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

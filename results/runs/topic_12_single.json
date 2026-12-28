@@ -1,0 +1,177 @@
+{
+  "topic_id": "topic_12",
+  "topic_title": "Container Security & Linux Isolation",
+  "architecture": "single",
+  "summary": "Container security and Linux isolation can be achieved through various methods, each with its own trade-offs. Standard Linux containers, which use namespaces and cgroups, can be hardened with seccomp to block dangerous syscalls and run as non-root users, reducing the attack surface and overhead to under 1 to 2 percent CPU. However, this approach still shares the host kernel, which may be unacceptable for multi-tenant SaaS platforms or CI runners. In such cases, gVisor can be used, which inserts a memory-safe Go user-space kernel between the application and the host kernel, significantly reducing the attack surface but introducing additional overhead of 10 to 40 percent for syscall-intensive workloads. Firecracker microVMs, on the other hand, use hardware virtualization to provide a minimal virtual machine with its own kernel, offering near-native performance with only 5 MB of memory overhead per VM. This approach is particularly suitable for serverless and sandboxed agent workloads where quick boot times and snapshot-and-restore capabilities are beneficial. [firecracker_microvms.txt, seccomp_capabilities_hardening.txt, gvisor_userspace_kernel.txt]",
+  "latency_s": 565.001,
+  "total_tokens_generated": 376,
+  "prompt_tokens": 7146,
+  "llm_calls": 5,
+  "docs_read": [
+    "firecracker_microvms.txt",
+    "seccomp_capabilities_hardening.txt",
+    "gvisor_userspace_kernel.txt"
+  ],
+  "valid_citations": [
+    "firecracker_microvms.txt",
+    "seccomp_capabilities_hardening.txt",
+    "gvisor_userspace_kernel.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 3,
+  "word_count": 162,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately covers the key points of standard Linux containers, seccomp, gVisor, and Firecracker microVMs, with minor imprecision in the overhead figures. Citations are mostly accurate but one filename is missing. Coverage is good but lacks details on supply-chain security measures.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately covers the key points of standard Linux containers, seccomp, gVisor, and Firecracker microVMs, with minor imprecision in the overhead figures. Citations are mostly accurate but one filename is missing. Coverage is good but lacks details on supply-chain security measures.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Container Security Linux Isolation namespaces cgroups seccomp gVisor Firecracker microVMs attack surfaces performance overhead supply-chain hardening",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "firecracker_microvms.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "seccomp_capabilities_hardening.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gvisor_userspace_kernel.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 1165
+    },
+    {
+      "event": "prompt",
+      "system": "You are a careful local research assistant.\nYou have NO web access. Answer strictly from the 5 local .txt source files available via your tools.\n\nWorkflow:\n1. Call search_docs once to find relevant .txt filenames and snippets.\n2. Call read_doc on the relevant .txt files (you may invoke read_doc for multiple files in one turn).\n3. Call write_summary with your final cited research summary.\n\nCitation and length rules:\n- Cite sources inline using exact filenames in square brackets, e.g. [filename.txt].\n- Cite at least 3 distinct real source files (ideally all 5 if relevant).\n- Never invent filenames or facts not supported by the files you read.\n- Write a concise, information-dense summary (160-250 words) covering key facts, figures, and trade-offs.\n",
+      "user": "Research topic: Container Security & Linux Isolation\nTask: Compare standard Linux containers (namespaces/cgroups + seccomp) against gVisor user-space kernels and Firecracker microVMs, covering attack surfaces, performance overhead, and supply-chain hardening.\n\nUse search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
+    },
+    {
+      "event": "llm_step",
+      "step": 1,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 47,
+      "prompt_eval_count": 529,
+      "latency_s": 55.232,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_kghwup9k",
+          "function": {
+            "index": 0,
+            "name": "search_docs",
+            "arguments": {
+              "query": "Container Security Linux Isolation namespaces cgroups seccomp gVisor Firecracker microVMs attack surfaces performance overhead supply-chain hardening"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 2,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 26,
+      "prompt_eval_count": 947,
+      "latency_s": 27.962,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_o3ae8e5a",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "firecracker_microvms.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 3,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 25,
+      "prompt_eval_count": 1432,
+      "latency_s": 24.436,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_danm261u",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "seccomp_capabilities_hardening.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 4,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 1881,
+      "latency_s": 25.802,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_8ojn0sbz",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "gvisor_userspace_kernel.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 5,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 254,
+      "prompt_eval_count": 2357,
+      "latency_s": 431.559,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_vfpqeong",
+          "function": {
+            "index": 0,
+            "name": "write_summary",
+            "arguments": {
+              "summary": "Container security and Linux isolation can be achieved through various methods, each with its own trade-offs. Standard Linux containers, which use namespaces and cgroups, can be hardened with seccomp to block dangerous syscalls and run as non-root users, reducing the attack surface and overhead to under 1 to 2 percent CPU. However, this approach still shares the host kernel, which may be unacceptable for multi-tenant SaaS platforms or CI runners. In such cases, gVisor can be used, which inserts a memory-safe Go user-space kernel between the application and the host kernel, significantly reducing the attack surface but introducing additional overhead of 10 to 40 percent for syscall-intensive workloads. Firecracker microVMs, on the other hand, use hardware virtualization to provide a minimal virtual machine with its own kernel, offering near-native performance with only 5 MB of memory overhead per VM. This approach is particularly suitable for serverless and sandboxed agent workloads where quick boot times and snapshot-and-restore capabilities are beneficial. [firecracker_microvms.txt, seccomp_capabilities_hardening.txt, gvisor_userspace_kernel.txt]"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

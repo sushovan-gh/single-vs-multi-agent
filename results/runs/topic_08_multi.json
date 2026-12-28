@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_08",
+  "topic_title": "Distributed Consensus Protocols in Practice",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 838.106,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 182,
+  "llm_calls": 1,
+  "docs_read": [
+    "leader_bottleneck_wan.txt",
+    "quorum_math_safety.txt",
+    "raft_vs_multipaxos.txt",
+    "multiraft_sharding.txt",
+    "operational_failure_modes.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Distributed Consensus Protocols in Practice",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "leader_bottleneck_wan.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "quorum_math_safety.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "raft_vs_multipaxos.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "multiraft_sharding.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "operational_failure_modes.txt",
+      "ok": true
+    }
+  ]
+}

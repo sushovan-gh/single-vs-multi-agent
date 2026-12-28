@@ -1,0 +1,31 @@
+topic_id,topic_title,architecture,quality_score,faithfulness,citation_accuracy,coverage,latency_s,total_tokens_generated,prompt_tokens,llm_calls,docs_read_count,valid_citations_count,invalid_citations_count,word_count,revisions,success,failure_reasons
+topic_01,Grid-Scale Battery Storage Technologies,multi,7.0,3.0,2.0,2.0,1783.783,1337,5045,4,5,3,0,245,0,False,runtime_error: ReadTimeout: timed out
+topic_01,Grid-Scale Battery Storage Technologies,single,10.0,4.0,3.0,3.0,407.465,427,7715,5,4,4,0,149,0,True,
+topic_02,Urban Heat Island Mitigation Strategies,multi,1.0,0.0,0.0,0.0,952.124,160,186,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_02,Urban Heat Island Mitigation Strategies,single,10.0,4.0,3.0,3.0,644.665,308,9973,6,4,4,0,94,0,True,
+topic_03,Modern PostgreSQL Indexing & Query Optimization,multi,10.0,4.0,3.0,3.0,1178.507,1245,4882,4,5,5,0,370,0,True,
+topic_03,Modern PostgreSQL Indexing & Query Optimization,single,10.0,4.0,3.0,3.0,1004.137,665,13456,7,4,4,0,105,0,True,
+topic_04,High-Speed Rail vs Short-Haul Aviation,multi,1.0,0.0,0.0,0.0,768.478,160,178,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_04,High-Speed Rail vs Short-Haul Aviation,single,10.0,4.0,3.0,3.0,612.964,450,10533,6,5,5,0,159,0,True,
+topic_05,Vertical Farming & Controlled-Environment Agriculture,multi,10.0,4.0,3.0,3.0,1118.661,1245,4692,4,5,3,0,286,0,True,
+topic_05,Vertical Farming & Controlled-Environment Agriculture,single,7.0,3.0,2.0,2.0,404.307,327,7313,5,3,3,0,127,0,True,
+topic_06,Memory-Safe Systems Programming,multi,1.0,0.0,0.0,0.0,969.042,160,176,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_06,Memory-Safe Systems Programming,single,10.0,4.0,3.0,3.0,626.868,401,13394,7,5,5,0,147,0,True,
+topic_07,Municipal Water Desalination & Reuse,multi,1.0,0.0,0.0,0.0,844.892,160,187,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_07,Municipal Water Desalination & Reuse,single,6.0,3.0,1.0,2.0,639.864,388,10566,6,4,0,0,143,0,False,insufficient_valid_citations (0 < 3)
+topic_08,Distributed Consensus Protocols in Practice,multi,1.0,0.0,0.0,0.0,838.106,160,182,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_08,Distributed Consensus Protocols in Practice,single,10.0,4.0,3.0,3.0,784.411,422,10346,6,4,4,0,176,0,True,
+topic_09,Precision Fermentation for Alternative Proteins,multi,1.0,0.0,0.0,0.0,883.679,160,181,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_09,Precision Fermentation for Alternative Proteins,single,1.0,0.0,0.0,0.0,738.702,115,4753,4,3,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_10,Low-Earth Orbit Satellite Constellations,multi,1.0,0.0,0.0,0.0,839.657,160,201,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_10,Low-Earth Orbit Satellite Constellations,single,1.0,0.0,0.0,0.0,873.586,146,4986,4,4,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_11,Heat Pumps in Cold Climates,multi,1.0,0.0,0.0,0.0,828.374,160,189,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_11,Heat Pumps in Cold Climates,single,8.0,3.0,3.0,2.0,716.747,405,10240,6,4,4,0,144,0,True,
+topic_12,Container Security & Linux Isolation,multi,1.0,0.0,0.0,0.0,846.593,160,192,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_12,Container Security & Linux Isolation,single,10.0,4.0,3.0,3.0,565.001,376,7146,5,3,3,0,162,0,True,
+topic_13,Autonomous Freight & Warehouse Robotics,multi,1.0,0.0,0.0,0.0,974.738,160,193,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_13,Autonomous Freight & Warehouse Robotics,single,1.0,0.0,0.0,0.0,952.926,142,6756,5,4,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_14,Solid-State Batteries for Electric Vehicles,multi,1.0,0.0,0.0,0.0,1157.566,160,191,1,5,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_14,Solid-State Batteries for Electric Vehicles,single,1.0,0.0,0.0,0.0,1221.778,143,7512,5,4,0,0,0,0,False,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_15,Open-Weight Local LLM Quantization & Inference,multi,8.0,3.0,2.0,3.0,1266.642,1245,4892,4,5,0,0,340,0,False,insufficient_valid_citations (0 < 3)
+topic_15,Open-Weight Local LLM Quantization & Inference,single,10.0,4.0,3.0,3.0,666.433,480,8646,5,4,4,0,192,0,True,

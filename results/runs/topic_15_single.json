@@ -1,0 +1,194 @@
+{
+  "topic_id": "topic_15",
+  "topic_title": "Open-Weight Local LLM Quantization & Inference",
+  "architecture": "single",
+  "summary": "Post-training quantization (PTQ) techniques like GGUF K-quants, GPTQ, and AWQ are crucial for local LLM inference. GGUF K-quants, such as Q4_K_M and Q5_K_M, offer a balance between memory efficiency and accuracy, making them the de facto standard for local serving. AWQ improves GPU 4-bit accuracy by focusing on salient weight channels, while Q8_0 provides near-lossless FP16 quality at half the memory. Memory bandwidth is a critical bottleneck during inference, with theoretical max tokens/sec roughly equaling effective memory bandwidth divided by model size in bytes. For instance, a 7B model in FP16 on a dual-channel DDR4 desktop with 45 GB/s bandwidth can only achieve 3 tokens/sec. Unified-memory architectures like Apple Silicon M-series chips offer a middle ground, allowing large quantized models to be decoded at interactive speeds. KV-cache growth and GQA reduce the memory footprint of long-context inference, but still require careful management to avoid out-of-memory issues. Concurrency scaling on CPUs is challenging due to memory bandwidth limitations, whereas GPUs can handle higher concurrency, driving down serving costs. Self-hosted models on dedicated GPUs offer predictable costs and full control, but cloud GPUs can be more cost-effective at high utilization. [gguf_kquants_awq.txt, memory_bandwidth_decode.txt, kv_cache_context_limits.txt, cpu_vs_gpu_serving_economics.txt]",
+  "latency_s": 666.433,
+  "total_tokens_generated": 480,
+  "prompt_tokens": 8646,
+  "llm_calls": 5,
+  "docs_read": [
+    "gguf_kquants_awq.txt",
+    "memory_bandwidth_decode.txt",
+    "kv_cache_context_limits.txt",
+    "cpu_vs_gpu_serving_economics.txt"
+  ],
+  "valid_citations": [
+    "gguf_kquants_awq.txt",
+    "memory_bandwidth_decode.txt",
+    "kv_cache_context_limits.txt",
+    "cpu_vs_gpu_serving_economics.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 4,
+  "word_count": 192,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately covers the key facts about post-training quantization, memory bandwidth, KV-cache, and CPU vs GPU serving economics. However, it slightly misattributes the Q8_0 quantization to the GGUF K-quants ecosystem, which is not mentioned in the provided sources. The summary also concisely covers most expected key facts but could have included more details on the specific trade-offs and performance metrics.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately covers the key facts about post-training quantization, memory bandwidth, KV-cache, and CPU vs GPU serving economics. However, it slightly misattributes the Q8_0 quantization to the GGUF K-quants ecosystem, which is not mentioned in the provided sources. The summary also concisely covers most expected key facts but could have included more details on the specific trade-offs and performance metrics.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Open-Weight Local LLM Quantization, GGUF K-quants, AWQ, GPTQ, memory-bandwidth, KV-cache, perplexity, task accuracy, CPU, GPU, serving economics",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gguf_kquants_awq.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "memory_bandwidth_decode.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "kv_cache_context_limits.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "cpu_vs_gpu_serving_economics.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 1401
+    },
+    {
+      "event": "prompt",
+      "system": "You are a careful local research assistant.\nYou have NO web access. Answer strictly from the 5 local .txt source files available via your tools.\n\nWorkflow:\n1. Call search_docs once to find relevant .txt filenames and snippets.\n2. Call read_doc on the relevant .txt files (you may invoke read_doc for multiple files in one turn).\n3. Call write_summary with your final cited research summary.\n\nCitation and length rules:\n- Cite sources inline using exact filenames in square brackets, e.g. [filename.txt].\n- Cite at least 3 distinct real source files (ideally all 5 if relevant).\n- Never invent filenames or facts not supported by the files you read.\n- Write a concise, information-dense summary (160-250 words) covering key facts, figures, and trade-offs.\n",
+      "user": "Research topic: Open-Weight Local LLM Quantization & Inference\nTask: Analyze post-training quantization (GGUF K-quants, AWQ/GPTQ) and local LLM inference performance, covering memory-bandwidth bottlenecks, KV-cache growth, perplexity vs task accuracy, and CPU vs GPU serving economics.\n\nUse search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
+    },
+    {
+      "event": "llm_step",
+      "step": 1,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 60,
+      "prompt_eval_count": 543,
+      "latency_s": 102.777,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_ijfko7vh",
+          "function": {
+            "index": 0,
+            "name": "search_docs",
+            "arguments": {
+              "query": "Open-Weight Local LLM Quantization, GGUF K-quants, AWQ, GPTQ, memory-bandwidth, KV-cache, perplexity, task accuracy, CPU, GPU, serving economics"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 2,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 27,
+      "prompt_eval_count": 1115,
+      "latency_s": 55.561,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_rnsrt8df",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "gguf_kquants_awq.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 3,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 1639,
+      "latency_s": 27.916,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_f0uohrfn",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "memory_bandwidth_decode.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 4,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 53,
+      "prompt_eval_count": 2148,
+      "latency_s": 53.585,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_s7nitruh",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "kv_cache_context_limits.txt"
+            }
+          }
+        },
+        {
+          "id": "call_l8n9e1mp",
+          "function": {
+            "index": 1,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "cpu_vs_gpu_serving_economics.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 5,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 317,
+      "prompt_eval_count": 3201,
+      "latency_s": 426.553,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_w6k7qq7e",
+          "function": {
+            "index": 0,
+            "name": "write_summary",
+            "arguments": {
+              "summary": "Post-training quantization (PTQ) techniques like GGUF K-quants, GPTQ, and AWQ are crucial for local LLM inference. GGUF K-quants, such as Q4_K_M and Q5_K_M, offer a balance between memory efficiency and accuracy, making them the de facto standard for local serving. AWQ improves GPU 4-bit accuracy by focusing on salient weight channels, while Q8_0 provides near-lossless FP16 quality at half the memory. Memory bandwidth is a critical bottleneck during inference, with theoretical max tokens/sec roughly equaling effective memory bandwidth divided by model size in bytes. For instance, a 7B model in FP16 on a dual-channel DDR4 desktop with 45 GB/s bandwidth can only achieve 3 tokens/sec. Unified-memory architectures like Apple Silicon M-series chips offer a middle ground, allowing large quantized models to be decoded at interactive speeds. KV-cache growth and GQA reduce the memory footprint of long-context inference, but still require careful management to avoid out-of-memory issues. Concurrency scaling on CPUs is challenging due to memory bandwidth limitations, whereas GPUs can handle higher concurrency, driving down serving costs. Self-hosted models on dedicated GPUs offer predictable costs and full control, but cloud GPUs can be more cost-effective at high utilization. [gguf_kquants_awq.txt, memory_bandwidth_decode.txt, kv_cache_context_limits.txt, cpu_vs_gpu_serving_economics.txt]"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

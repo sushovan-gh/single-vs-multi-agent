@@ -1,0 +1,235 @@
+{
+  "topic_id": "topic_06",
+  "topic_title": "Memory-Safe Systems Programming",
+  "architecture": "single",
+  "summary": "Memory-safe systems programming languages like Rust, hardened C++, and garbage-collected languages (Go/Java) each offer unique trade-offs. Rust provides compile-time memory safety and predictable performance, but requires a steeper learning curve and slower compilation times. Hardened C++ offers a pragmatic path to incremental memory safety improvements with existing codebases, but still struggles with temporal safety and requires strict linting and fuzzing. Garbage-collected languages like Go and Java provide full memory safety and rapid onboarding, but at the cost of increased memory overhead and tail-latency predictability. FFI migration strategies, such as using `bindgen` and `cxx`, enable interoperability between languages, but introduce engineering friction. Empirical data shows that memory-safe languages significantly reduce the incidence of memory-safety vulnerabilities, but do not eliminate all security bugs. Successful migration programs focus on incremental, boundary-first strategies, while large-scale empirical evidence from Android and Google supports the adoption of memory-safe languages for new projects. [ffi_migration_strategy.txt][gc_languages_tradeoffs.txt][vulnerability_evidence.txt][hardened_cpp_evolution.txt][rust_ownership_model.txt]",
+  "latency_s": 626.868,
+  "total_tokens_generated": 401,
+  "prompt_tokens": 13394,
+  "llm_calls": 7,
+  "docs_read": [
+    "ffi_migration_strategy.txt",
+    "gc_languages_tradeoffs.txt",
+    "vulnerability_evidence.txt",
+    "hardened_cpp_evolution.txt",
+    "rust_ownership_model.txt"
+  ],
+  "valid_citations": [
+    "ffi_migration_strategy.txt",
+    "gc_languages_tradeoffs.txt",
+    "vulnerability_evidence.txt",
+    "hardened_cpp_evolution.txt",
+    "rust_ownership_model.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 5,
+  "word_count": 147,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately captures the key points about Rust, C++, and garbage-collected languages, their trade-offs, and empirical evidence. However, it slightly misattributes some details and omits a few important aspects.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately captures the key points about Rust, C++, and garbage-collected languages, their trade-offs, and empirical evidence. However, it slightly misattributes some details and omits a few important aspects.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Rust hardened C++ Go Java memory-safe systems programming vulnerability performance FFI adoption",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "ffi_migration_strategy.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gc_languages_tradeoffs.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "vulnerability_evidence.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "hardened_cpp_evolution.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "rust_ownership_model.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 1275
+    },
+    {
+      "event": "prompt",
+      "system": "You are a careful local research assistant.\nYou have NO web access. Answer strictly from the 5 local .txt source files available via your tools.\n\nWorkflow:\n1. Call search_docs once to find relevant .txt filenames and snippets.\n2. Call read_doc on the relevant .txt files (you may invoke read_doc for multiple files in one turn).\n3. Call write_summary with your final cited research summary.\n\nCitation and length rules:\n- Cite sources inline using exact filenames in square brackets, e.g. [filename.txt].\n- Cite at least 3 distinct real source files (ideally all 5 if relevant).\n- Never invent filenames or facts not supported by the files you read.\n- Write a concise, information-dense summary (160-250 words) covering key facts, figures, and trade-offs.\n",
+      "user": "Research topic: Memory-Safe Systems Programming\nTask: Compare Rust, hardened C++, and garbage-collected languages (Go/Java) for systems programming, examining vulnerability data, performance trade-offs, FFI migration, and engineering adoption costs.\n\nUse search_docs and read_doc on the 5 local .txt files, then submit your final cited summary with write_summary."
+    },
+    {
+      "event": "llm_step",
+      "step": 1,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 35,
+      "prompt_eval_count": 523,
+      "latency_s": 36.358,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_yv7r2eg8",
+          "function": {
+            "index": 0,
+            "name": "search_docs",
+            "arguments": {
+              "query": "Rust hardened C++ Go Java memory-safe systems programming vulnerability performance FFI adoption"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 2,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 938,
+      "latency_s": 20.428,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_q9g9rcnf",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "ffi_migration_strategy.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 3,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 1390,
+      "latency_s": 21.808,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_xlompp02",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "gc_languages_tradeoffs.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 4,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 1901,
+      "latency_s": 29.92,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_91uosokt",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "vulnerability_evidence.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 5,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 24,
+      "prompt_eval_count": 2375,
+      "latency_s": 30.972,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_yeocrowq",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "hardened_cpp_evolution.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 6,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 23,
+      "prompt_eval_count": 2884,
+      "latency_s": 138.389,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_zu9smhom",
+          "function": {
+            "index": 0,
+            "name": "read_doc",
+            "arguments": {
+              "filename": "rust_ownership_model.txt"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "event": "llm_step",
+      "step": 7,
+      "tools_enabled": true,
+      "done_reason": "stop",
+      "eval_count": 249,
+      "prompt_eval_count": 3383,
+      "latency_s": 348.991,
+      "content": "",
+      "tool_calls": [
+        {
+          "id": "call_07ze5rru",
+          "function": {
+            "index": 0,
+            "name": "write_summary",
+            "arguments": {
+              "summary": "Memory-safe systems programming languages like Rust, hardened C++, and garbage-collected languages (Go/Java) each offer unique trade-offs. Rust provides compile-time memory safety and predictable performance, but requires a steeper learning curve and slower compilation times. Hardened C++ offers a pragmatic path to incremental memory safety improvements with existing codebases, but still struggles with temporal safety and requires strict linting and fuzzing. Garbage-collected languages like Go and Java provide full memory safety and rapid onboarding, but at the cost of increased memory overhead and tail-latency predictability. FFI migration strategies, such as using `bindgen` and `cxx`, enable interoperability between languages, but introduce engineering friction. Empirical data shows that memory-safe languages significantly reduce the incidence of memory-safety vulnerabilities, but do not eliminate all security bugs. Successful migration programs focus on incremental, boundary-first strategies, while large-scale empirical evidence from Android and Google supports the adoption of memory-safe languages for new projects. [ffi_migration_strategy.txt][gc_languages_tradeoffs.txt][vulnerability_evidence.txt][hardened_cpp_evolution.txt][rust_ownership_model.txt]"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_06",
+  "topic_title": "Memory-Safe Systems Programming",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 969.042,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 176,
+  "llm_calls": 1,
+  "docs_read": [
+    "vulnerability_evidence.txt",
+    "ffi_migration_strategy.txt",
+    "gc_languages_tradeoffs.txt",
+    "rust_ownership_model.txt",
+    "hardened_cpp_evolution.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Memory-Safe Systems Programming",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "vulnerability_evidence.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "ffi_migration_strategy.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gc_languages_tradeoffs.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "rust_ownership_model.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "hardened_cpp_evolution.txt",
+      "ok": true
+    }
+  ]
+}

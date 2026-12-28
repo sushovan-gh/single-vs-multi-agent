@@ -1,0 +1,70 @@
+{
+  "topic_id": "topic_10",
+  "topic_title": "Low-Earth Orbit Satellite Constellations",
+  "architecture": "multi",
+  "summary": "",
+  "latency_s": 839.657,
+  "total_tokens_generated": 160,
+  "prompt_tokens": 201,
+  "llm_calls": 1,
+  "docs_read": [
+    "leo_vs_geo_latency.txt",
+    "optical_inter_satellite_links.txt",
+    "orbital_debris_astronomy.txt",
+    "launch_economics_phased_array.txt",
+    "rural_broadband_affordability.txt"
+  ],
+  "valid_citations": [],
+  "invalid_citations": [],
+  "total_citation_mentions": 0,
+  "word_count": 0,
+  "success": false,
+  "failure_reasons": [
+    "runtime_error: ReadTimeout: timed out",
+    "too_short (0 words < 80)",
+    "insufficient_valid_citations (0 < 3)"
+  ],
+  "used_write_summary_tool": false,
+  "revisions": 0,
+  "error": "ReadTimeout: timed out",
+  "judge": {
+    "overall": 1.0,
+    "faithfulness": 0.0,
+    "citation_accuracy": 0.0,
+    "coverage": 0.0,
+    "rationale": "Agent produced an empty summary.",
+    "raw_output": ""
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "Low-Earth Orbit Satellite Constellations",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "leo_vs_geo_latency.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "optical_inter_satellite_links.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "orbital_debris_astronomy.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "launch_economics_phased_array.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "rural_broadband_affordability.txt",
+      "ok": true
+    }
+  ]
+}
