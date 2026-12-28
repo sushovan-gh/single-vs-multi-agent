@@ -12,10 +12,12 @@ from pathlib import Path
 from statistics import mean
 
 import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 
-from agent_bench.metrics import RunResult, aggregate_architecture
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt  # noqa: E402
+
+from agent_bench.metrics import RunResult, aggregate_architecture  # noqa: E402
 
 SINGLE_COLOR = "#2563eb"
 MULTI_COLOR = "#dc2626"
@@ -101,13 +103,13 @@ def _plot_metrics_comparison(
     ]
 
     fig, axes = plt.subplots(1, 5, figsize=(14, 3.8), dpi=160)
-    for ax, (title, sv, mv, fmt) in zip(axes, panels):
+    for ax, (title, sv, mv, fmt) in zip(axes, panels, strict=True):
         bars = ax.bar(["Single", "Multi"], [sv, mv], color=[SINGLE_COLOR, MULTI_COLOR], width=0.55)
         ax.set_title(title, fontsize=9.5, fontweight="bold")
         top = max(sv, mv, 1.0) * 1.22
         ax.set_ylim(0, top)
         ax.grid(axis="y", linestyle="--", alpha=0.35)
-        for bar, val in zip(bars, [sv, mv]):
+        for bar, val in zip(bars, [sv, mv], strict=True):
             ax.text(
                 bar.get_x() + bar.get_width() / 2,
                 val + top * 0.03,
