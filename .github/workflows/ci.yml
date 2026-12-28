@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.13
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          uv venv --python 3.13
+          uv pip install -r requirements.txt pytest ruff
+
+      - name: Lint with ruff
+        run: .venv/bin/ruff check .
+
+      - name: Run tests
+        run: .venv/bin/pytest -q

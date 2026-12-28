@@ -1,5 +1,7 @@
 # Single-Agent vs Multi-Agent Local Research Synthesis
 
+[![CI](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml)
+
 Same task, built twice on the exact same local 7B model (`qwen2.5:7b-instruct` via Ollama), benchmarked honestly on CPU-only hardware.
 
 **Task:** Given a technical topic and 5 local `.txt` source files (zero web search, zero cloud APIs), produce a concise, factual, inline-cited research summary (`[filename.txt]`).
