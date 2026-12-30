@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml)
 
-> Part of my [AI Engineering Portfolio](https://github.com/sushovan-gh/ai-engineering-portfolio).
+> Part of my [AI engineering portfolio](https://github.com/sushovan-gh).
 
 Same task, built twice on the exact same local 7B model (`qwen2.5:7b-instruct` via Ollama), benchmarked honestly on CPU-only hardware.
 
