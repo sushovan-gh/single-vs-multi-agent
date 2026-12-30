@@ -40,6 +40,21 @@ class BenchmarkConfig:
     critic_num_predict: int = 160
     judge_num_predict: int = 180
 
+    # v2 multi-agent settings (see agents/multi_agent_v2.py). v1 values above stay
+    # untouched so the published v1 numbers remain reproducible.
+    # The compact v2 plan needs ~60-120 tokens; 256 leaves headroom so the
+    # Planner never truncates (v1 hit its 160-token cap on every run).
+    planner_v2_num_predict: int = 256
+    # One short notes call per source file instead of one 512-token call over
+    # all 5 files: each call stays far below the request timeout on CPU.
+    researcher_v2_file_num_predict: int = 224
+    researcher_v2_max_notes_per_file: int = 6
+    # The shared Writer keeps its 550-token cap; at ~1 token/s on this CPU it
+    # can need ~570-600 s on its own, right at v1's 600 s limit. v2 allows
+    # 900 s per request so a run is judged on its output, and the v2 report
+    # counts every call that took longer than v1's 600 s limit.
+    v2_request_timeout_s: float = 900.0
+
     # Single-agent ReAct loop budget and multi-agent Critic revision budget.
     single_max_steps: int = 9
     multi_max_revisions: int = 1

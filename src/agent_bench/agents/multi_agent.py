@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import time
+from collections.abc import Callable
 from typing import Any, Literal, TypedDict
 
 from langgraph.graph import END, StateGraph
@@ -101,6 +102,135 @@ def _safe_parse_json(text: str) -> dict[str, Any]:
         return {}
 
 
+def make_writer_node(
+    *,
+    toolkit: ResearchToolkit,
+    client: ChatClient,
+    tracker: UsageTracker,
+    config: BenchmarkConfig,
+) -> Callable[[MultiAgentState], MultiAgentState]:
+    """Build the Writer node.
+
+    Why a factory: the v2 pipeline swaps only the Planner and Researcher, so it
+    reuses this exact Writer (same prompt and token cap). Sharing the code keeps
+    the v1 vs v2 comparison about the research step, not about Writer drift.
+    """
+
+    def writer_node(state: MultiAgentState) -> MultiAgentState:
+        revision_num = int(state.get("revisions", 0))
+        feedback = state.get("critic_feedback", "").strip()
+        revision_block = ""
+        if feedback:
+            revision_block = (
+                f"\n\nPrevious draft to improve:\n{state.get('draft_summary', '')}\n\n"
+                f"Critic feedback (fix every item):\n{feedback}"
+            )
+
+        resp = client.chat(
+            [
+                {"role": "system", "content": WRITER_SYSTEM},
+                {
+                    "role": "user",
+                    "content": (
+                        f"Topic: {state['topic_title']}\n"
+                        f"Task: {state['topic_prompt']}\n"
+                        f"Valid source filenames: {', '.join(state['available_files'])}\n\n"
+                        f"Research notes:\n{state.get('research_notes', '')}"
+                        f"{revision_block}"
+                    ),
+                },
+            ],
+            model=config.model,
+            temperature=config.temperature,
+            num_predict=config.writer_num_predict,
+            num_ctx=config.num_ctx,
+        )
+        tracker.record(resp)
+        toolkit.write_summary(resp.content)
+        trace = list(state.get("node_trace", []))
+        trace.append({"node": "writer", "revision": revision_num, "chars": len(resp.content), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
+        return {"draft_summary": resp.content, "node_trace": trace}
+
+    return writer_node
+
+
+def make_critic_node(
+    *,
+    client: ChatClient,
+    tracker: UsageTracker,
+    config: BenchmarkConfig,
+) -> Callable[[MultiAgentState], MultiAgentState]:
+    """Build the Critic node, shared unchanged by the v1 and v2 pipelines."""
+
+    def critic_node(state: MultiAgentState) -> MultiAgentState:
+        draft = state.get("draft_summary", "")
+        cite_check = extract_citations(draft, state["available_files"])
+
+        resp = client.chat(
+            [
+                {"role": "system", "content": CRITIC_SYSTEM},
+                {
+                    "role": "user",
+                    "content": (
+                        f"Topic: {state['topic_title']}\n"
+                        f"Task: {state['topic_prompt']}\n"
+                        f"Valid filenames: {', '.join(state['available_files'])}\n"
+                        f"Automated citation check: valid={list(cite_check.valid_cited_files)}, "
+                        f"invalid={list(cite_check.invalid_cited_files)}, "
+                        f"words={len(draft.split())}\n\n"
+                        f"Research notes:\n{state.get('research_notes', '')}\n\n"
+                        f"Draft summary:\n{draft}"
+                    ),
+                },
+            ],
+            model=config.model,
+            temperature=0.0,
+            num_predict=config.critic_num_predict,
+            num_ctx=config.num_ctx,
+            format_json=True,
+        )
+        tracker.record(resp)
+        parsed = _safe_parse_json(resp.content)
+        verdict = str(parsed.get("verdict") or "APPROVED").upper().strip()
+        if verdict not in {"APPROVED", "REVISE"}:
+            verdict = "APPROVED"
+        feedback = str(parsed.get("feedback") or "").strip()
+        issues = parsed.get("issues") or []
+        if not feedback and isinstance(issues, list) and issues:
+            feedback = "; ".join(str(i) for i in issues)
+
+        revisions = int(state.get("revisions", 0))
+        next_revisions = revisions + 1 if verdict == "REVISE" and revisions < config.multi_max_revisions else revisions
+
+        trace = list(state.get("node_trace", []))
+        trace.append({"node": "critic", "verdict": verdict, "issues": issues, "feedback": feedback, "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
+        return {
+            "critic_verdict": verdict,
+            "critic_feedback": feedback,
+            "revisions": next_revisions,
+            "node_trace": trace,
+        }
+
+    return critic_node
+
+
+def make_critic_router(
+    config: BenchmarkConfig,
+) -> Callable[[MultiAgentState], Literal["writer", "__end__"]]:
+    """Build the bounded revision router used after the Critic in v1 and v2."""
+
+    def route_after_critic(state: MultiAgentState) -> Literal["writer", "__end__"]:
+        verdict = state.get("critic_verdict", "APPROVED")
+        # Critic already incremented revisions when requesting a retry within budget.
+        # Loop back to writer only if critic asked for REVISE and we haven't exceeded budget.
+        critic_entries = [t for t in state.get("node_trace", []) if t.get("node") == "critic"]
+        if verdict == "REVISE" and len(critic_entries) <= config.multi_max_revisions:
+            return "writer"
+        return "__end__"
+
+    return route_after_critic
+
+
 def build_multi_agent_graph(
     *,
     toolkit: ResearchToolkit,
@@ -188,98 +318,9 @@ def build_multi_agent_graph(
         trace.append({"node": "researcher", "docs_read": len(doc_blocks), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
         return {"research_notes": resp.content, "node_trace": trace}
 
-    def writer_node(state: MultiAgentState) -> MultiAgentState:
-        revision_num = int(state.get("revisions", 0))
-        feedback = state.get("critic_feedback", "").strip()
-        revision_block = ""
-        if feedback:
-            revision_block = (
-                f"\n\nPrevious draft to improve:\n{state.get('draft_summary', '')}\n\n"
-                f"Critic feedback (fix every item):\n{feedback}"
-            )
-
-        resp = client.chat(
-            [
-                {"role": "system", "content": WRITER_SYSTEM},
-                {
-                    "role": "user",
-                    "content": (
-                        f"Topic: {state['topic_title']}\n"
-                        f"Task: {state['topic_prompt']}\n"
-                        f"Valid source filenames: {', '.join(state['available_files'])}\n\n"
-                        f"Research notes:\n{state.get('research_notes', '')}"
-                        f"{revision_block}"
-                    ),
-                },
-            ],
-            model=config.model,
-            temperature=config.temperature,
-            num_predict=config.writer_num_predict,
-            num_ctx=config.num_ctx,
-        )
-        tracker.record(resp)
-        toolkit.write_summary(resp.content)
-        trace = list(state.get("node_trace", []))
-        trace.append({"node": "writer", "revision": revision_num, "chars": len(resp.content), "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
-        return {"draft_summary": resp.content, "node_trace": trace}
-
-    def critic_node(state: MultiAgentState) -> MultiAgentState:
-        draft = state.get("draft_summary", "")
-        cite_check = extract_citations(draft, state["available_files"])
-
-        resp = client.chat(
-            [
-                {"role": "system", "content": CRITIC_SYSTEM},
-                {
-                    "role": "user",
-                    "content": (
-                        f"Topic: {state['topic_title']}\n"
-                        f"Task: {state['topic_prompt']}\n"
-                        f"Valid filenames: {', '.join(state['available_files'])}\n"
-                        f"Automated citation check: valid={list(cite_check.valid_cited_files)}, "
-                        f"invalid={list(cite_check.invalid_cited_files)}, "
-                        f"words={len(draft.split())}\n\n"
-                        f"Research notes:\n{state.get('research_notes', '')}\n\n"
-                        f"Draft summary:\n{draft}"
-                    ),
-                },
-            ],
-            model=config.model,
-            temperature=0.0,
-            num_predict=config.critic_num_predict,
-            num_ctx=config.num_ctx,
-            format_json=True,
-        )
-        tracker.record(resp)
-        parsed = _safe_parse_json(resp.content)
-        verdict = str(parsed.get("verdict") or "APPROVED").upper().strip()
-        if verdict not in {"APPROVED", "REVISE"}:
-            verdict = "APPROVED"
-        feedback = str(parsed.get("feedback") or "").strip()
-        issues = parsed.get("issues") or []
-        if not feedback and isinstance(issues, list) and issues:
-            feedback = "; ".join(str(i) for i in issues)
-
-        revisions = int(state.get("revisions", 0))
-        next_revisions = revisions + 1 if verdict == "REVISE" and revisions < config.multi_max_revisions else revisions
-
-        trace = list(state.get("node_trace", []))
-        trace.append({"node": "critic", "verdict": verdict, "issues": issues, "feedback": feedback, "done_reason": resp.done_reason, "eval_count": resp.eval_count, "latency_s": round(resp.latency_s, 3), "output": resp.content})
-        return {
-            "critic_verdict": verdict,
-            "critic_feedback": feedback,
-            "revisions": next_revisions,
-            "node_trace": trace,
-        }
-
-    def route_after_critic(state: MultiAgentState) -> Literal["writer", "__end__"]:
-        verdict = state.get("critic_verdict", "APPROVED")
-        # Critic already incremented revisions when requesting a retry within budget.
-        # Loop back to writer only if critic asked for REVISE and we haven't exceeded budget.
-        critic_entries = [t for t in state.get("node_trace", []) if t.get("node") == "critic"]
-        if verdict == "REVISE" and len(critic_entries) <= config.multi_max_revisions:
-            return "writer"
-        return "__end__"
+    writer_node = make_writer_node(toolkit=toolkit, client=client, tracker=tracker, config=config)
+    critic_node = make_critic_node(client=client, tracker=tracker, config=config)
+    route_after_critic = make_critic_router(config)
 
     graph = StateGraph(MultiAgentState)
     graph.add_node("planner", planner_node)
