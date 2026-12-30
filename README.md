@@ -8,9 +8,11 @@ Same task, built twice on the exact same local 7B model (`qwen2.5:7b-instruct` v
 
 **Task:** Given a technical topic and 5 local `.txt` source files (zero web search, zero cloud APIs), produce a concise, factual, inline-cited research summary (`[filename.txt]`).
 
+**Key finding:** In the original 15-topic CPU benchmark, the single agent outperformed v1 multi-agent (7.00 vs. 3.07 quality; 66.7% vs. 13.3% success); after the [v2 per-file Researcher fix](#v2-per-file-researcher-fix), multi-agent scored 10.0/10 versus 9.67/10 for the single agent on a 6-topic CPU retest, with both succeeding on all 6 topics, but v2 took ~2.1x as long.
+
 ## Why This Exists
 
-Multi-agent frameworks are often adopted on faith. This project isolates the architectural trade-off by holding the model, context window (`num_ctx=4096`), temperature (`0.2`), per-request timeout (`600 s`), source corpus (15 topics x 5 local files = 75 documents), and evaluation rubric constant while comparing:
+Multi-agent frameworks are often adopted on faith. This project isolates the architectural trade-off by holding the model, context window (`num_ctx=4096`), temperature (`0.2`), per-request timeout (`600 s` in v1; `900 s` in [v2](#v2-per-file-researcher-fix)), source corpus (15 topics x 5 local files = 75 documents), and evaluation rubric constant while comparing:
 
 - **Version A — Single Agent (ReAct):** One `qwen2.5:7b-instruct` loop with three local tools (`search_docs`, `read_doc`, `write_summary`).
 - **Version B — Multi-Agent (LangGraph):** A 4-node `StateGraph` (`Planner -> Researcher -> Writer -> Critic`) with a bounded 1-revision Critic loop, all running `qwen2.5:7b-instruct`.
@@ -65,9 +67,67 @@ All numbers below are real, unedited CPU-only measurements across all 15 topics 
 
 ![Per-Topic Quality Score Across All 15 Topics](results/per_topic_quality.png)
 
+## v2: Per-file Researcher fix
+
+### What broke in v1 multi-agent
+
+The v1 Researcher read all 5 source files (~2,000+ prompt tokens) and had to produce up to 512 tokens of notes in a single call. On CPU, 11 of 15 v1 multi-agent runs timed out at this step. The v1 Planner also always hit its 160-token cap and returned a truncated plan. On the 6 topics rerun here, v1 multi-agent succeeded only once: 4 topics timed out, and `topic_15` produced no valid citations.
+
+### The fix
+
+[`multi_agent_v2.py`](src/agent_bench/agents/multi_agent_v2.py) is a separate pipeline, so the v1 code and results remain available:
+
+1. **Compact Planner:** returns short JSON with questions (`q`) and keyword queries (`k`), capped at 256 tokens.
+2. **Per-file Researcher:** makes one call per source file, capped at 224 tokens each, writing short cited bullet notes.
+3. **Merge without an LLM:** concatenates and de-duplicates the notes in code ([`notes.py`](src/agent_bench/notes.py)).
+4. **Writer and Critic:** the same nodes as v1, including the optional single revision.
+
+A normal v2 run therefore makes 8 LLM calls: 1 Planner + 5 Researcher + 1 Writer + 1 Critic. **The timeout also changed:** v2 allows 900 s per request, whereas both v1 architectures used 600 s, because the shared Writer alone can take around 600 s on CPU. This difference must be counted when reading the success rate below.
+
+### Before/after results (same 6 topics, CPU-only)
+
+v2 ran on **only 6 of the 15 topics**: `topic_02`, `topic_03`, `topic_04`, `topic_06`, `topic_11`, and `topic_15`. Both v1 rows reuse the original v1 runs for exactly those 6 topics; v2 was not run on the other 9. The original 15-topic v1 results above are unchanged. All values are averages per topic measured on **CPU only**, from [`results/v2_before_after.csv`](results/v2_before_after.csv).
+
+| Arm | Topics | Quality (1–10) | Latency (s) | Tokens generated | LLM calls | Success |
+|---|---:|---:|---:|---:|---:|---:|
+| v1 single | 6 | 9.67 | 711.97 | 451.5 | 6.17 | 100.0% |
+| v1 multi | 6 | 3.67 | 993.86 | 521.7 | 2 | 16.7% |
+| v2 multi | 6 | 10.0 | 1518.19 | 1179.7 | 8 | 100.0% |
+
+![v2 before/after comparison on the same 6 topics (CPU)](results/v2_before_after.png)
+
+### Per-topic notes
+
+| Topic | v1 single quality | v1 multi outcome (quality) | v2 multi quality | v2 multi CPU latency (s) | v2 valid citations |
+|---|---:|---|---:|---:|---:|
+| `topic_02` — Urban Heat Island Mitigation Strategies | 10 | Researcher timeout (1) | 10 | 1389.9 | 5 |
+| `topic_03` — Modern PostgreSQL Indexing & Query Optimization | 10 | Success (10) | 10 | 1254.0 | 4 |
+| `topic_04` — High-Speed Rail vs Short-Haul Aviation | 10 | Researcher timeout (1) | 10 | 1467.1 | 5 |
+| `topic_06` — Memory-Safe Systems Programming | 10 | Researcher timeout (1) | 10 | 1543.6 | 5 |
+| `topic_11` — Heat Pumps in Cold Climates | 8 | Researcher timeout (1) | 10 | 1677.8 | 5 |
+| `topic_15` — Open-Weight Local LLM Quantization & Inference | 10 | No valid citations (8) | 10 | 1776.7 | 5 |
+
+Every v2 topic succeeded in 8 calls with 4–5 valid citations, and the Critic approved every first draft. No v2 Planner or Researcher call was truncated. The single agent's only score below 10 was `topic_11` (8/10), which is the entire 0.33-point average difference.
+
+Limitations remain:
+
+- **The longer timeout helped v2.** Writer calls took 738.4 s (`topic_06`), 648.3 s (`topic_11`), and 795.9 s (`topic_15`). Under v1's 600 s timeout, those 3 runs would have failed, leaving v2 at 3/6 (50%) success.
+- **Writer truncation is still possible.** On `topic_04`, Writer hit its 550-token cap and ended mid-sentence; the Critic still approved it and the judge gave it 10/10.
+- **The subset favors strong baselines.** The single agent succeeded on all 6 of these topics, compared with 10 of 15 overall. v1 and v2 were also measured separately, so CPU load may have differed.
+
+Full details are in [`results/v2_per_topic.csv`](results/v2_per_topic.csv) and the raw traces in `results/runs_v2/`.
+
+### Updated conclusion
+
+On this 6-topic CPU subset, v2 multi-agent matched or slightly beat the single agent on quality (10.0 vs. 9.67, within local-judge noise on 6 topics) and tied on success (both 100%). Several of the judge's rationales for v2's 10/10 scores still mention minor inaccuracies, so these scores should not be read as proof of error-free summaries. v2 was **~2.1x slower** and generated **~2.6x the tokens**, using 8 LLM calls versus ~6 (6.17). Compared with the two v1 multi-agent topics in this subset that completed all stages (`topic_03` and `topic_15`, 1,245 tokens each), v2 used a similar number of tokens; v1 multi's lower average is mostly due to runs that stopped early.
+
+I would still **default to the single agent for small, 5-file corpora on CPU**. I **would use v2 multi-agent** when every source file needs to be read separately, when the sources do not fit comfortably into one context window, or when inference is fast enough that the extra sequential calls are cheap. The Writer remains the main bottleneck for v2.
+
 ## Honest Conclusion
 
 **Multi-agent was 40.4% slower for -56.2% quality gain (a 3.93-point quality loss on CPU).** I would **not** use a 4-node multi-agent pipeline on CPU-only or tight-latency local 7B deployments where a single ReAct loop already fits all retrieved sources inside one 4K context window: splitting the work into sequential Planner, Researcher, Writer, and Critic calls multiplied long decode steps, pushed 12 of 15 runs past the 600 s per-call timeout, and still let citation omissions slip past the Critic. I **would** use a multi-agent workflow only when running on fast GPU inference (where each 500-token step takes seconds, not 8–9 minutes) **and** the task genuinely needs separate context budgets, distinct specialized tools, or deterministic verification gates between hops.
+
+The conclusion above is based on the original 15-topic v1 benchmark. See the [updated conclusion](#updated-conclusion) for the 6-topic v2 retest.
 
 ## Why Runs Failed (Root-Cause Analysis)
 
@@ -114,8 +174,8 @@ Inspecting all 30 saved traces in `results/runs/*.json` shows three concrete cau
 ## Hardware & Measurement Environment
 
 - **Machine:** 8-core Intel Xeon CPU, 15 GB RAM, **no GPU** (100% CPU inference via Ollama `qwen2.5:7b-instruct`).
-- **Timeout policy:** Shared `600 s` per-request HTTP timeout (`request_timeout_s = 600.0`) for both architectures; any timeout is recorded as a failed run (`success = False`).
-- **Serialization & background load:** Timed benchmark chunks were serialized with `flock /workspace/aep-bench.lock` so no two LLM benchmarks overlapped; one unrelated host process used roughly 1 CPU core during the run.
+- **Timeout policy:** Shared `600 s` per-request HTTP timeout (`request_timeout_s = 600.0`) for both v1 architectures; v2 multi-agent used `900 s` (`v2_request_timeout_s = 900.0`). Any timeout is recorded as a failed run (`success = False`).
+- **Serialization & background load:** Timed benchmark chunks were serialized with `flock` on a shared local lock file so no two LLM benchmarks overlapped; one unrelated host process used roughly 1 CPU core during the run.
 - **Reproducibility:** Every run is saved in `results/runs/<topic_id>_<arch>.json` (including raw outputs, `done_reason`, token counts, tool/node traces, and judge rationales) and aggregated into `results/benchmark.csv`.
 
 ### Evaluation Criteria
@@ -137,12 +197,17 @@ single-vs-multi-agent/
 │   ├── tools.py                   # Local BM25 search_docs, read_doc, write_summary
 │   ├── citations.py               # Strict [filename.txt] citation validator
 │   ├── metrics.py                 # Typed RunResult, success checks, aggregation
+│   ├── notes.py                   # v2 plan parsing, note cleanup, deterministic merge
+│   ├── benchmark_v2.py            # Resumable v2 subset runner
+│   ├── report_v2.py               # v2 before/after CSVs and chart
 │   ├── judge.py                   # Local LLM-as-judge (additive 1-10 rubric)
 │   ├── charts.py                  # Matplotlib PNG chart generator
 │   ├── benchmark.py               # Resumable runner + CSV/chart writer
 │   └── agents/
 │       ├── single_agent.py        # Version A: ReAct loop
-│       └── multi_agent.py         # Version B: LangGraph 4-node StateGraph
+│       ├── multi_agent.py         # Version B: LangGraph 4-node StateGraph
+│       └── multi_agent_v2.py      # Version B v2: per-file Researcher
+├── scripts/                       # v2 launch, run, and report scripts
 ├── tests/                         # Unit tests (mocked LLM client, no network)
 ├── results/                       # Generated CSV, per-run JSONs, and PNG charts
 ├── docker-compose.yml             # Optional local Ollama container
@@ -189,6 +254,12 @@ uv pip install --python .venv/bin/python -e .
 
 # Regenerate CSV and PNG charts from saved results/runs/*.json
 .venv/bin/python -u benchmark.py --only charts
+
+# Run the v2 multi-agent pipeline on the same 6 topics (skips finished topics)
+scripts/run_v2.sh
+
+# Rebuild the v2 before/after CSVs and chart from saved runs (no Ollama needed)
+.venv/bin/python -u scripts/make_v2_report.py
 ```
 
 ## License

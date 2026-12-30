@@ -1,0 +1,175 @@
+{
+  "topic_id": "topic_04",
+  "topic_title": "High-Speed Rail vs Short-Haul Aviation",
+  "architecture": "multi_v2",
+  "summary": "High-speed rail (HSR) and short-haul commercial aviation are increasingly being compared for their environmental and economic impacts. HSR emits 15 to 35 grams of CO2 per passenger-km on low-carbon grids, compared to 130 to 250 grams per passenger-km for short-haul flights [emissions_energy_comparison.txt]. However, HSR construction can have a significant carbon debt, ranging from 50 to 150 tonnes CO2 per track-km, which is paid back in 5 to 12 years with high patronage [emissions_energy_comparison.txt].\n\nDoor-to-door travel times are another critical factor. HSR offers competitive times on 250 to 700-kilometer corridors, with door-to-door times including 2-10 minutes for boarding and 30-60 minutes for ground transfer [door_to_door_time.txt]. In contrast, short-haul flights take 3.5 to 4.2 hours for 500-kilometer flights [door_to_door_time.txt]. Beyond 800 to 1,000 kilometers, aviation regains a time advantage [door_to_door_time.txt]. HSR also offers more intermediate stops, enhancing regional economic accessibility [door_to_door_time.txt].\n\nInfrastructure capital costs are higher for HSR. Spain's AVE and China's HSR lines cost $15 to $25 million per kilometer, while Anglo-American projects can cost $80 to $150+ million per kilometer [infrastructure_capex.txt]. Only dense corridors like Tokyo\u2013Osaka and Paris\u2013Lyon fully recover costs from ticket revenue, and scope creep can double or triple HSR project budgets [infrastructure_capex.txt].\n\nModal shift evidence shows that HSR can significantly reduce air travel. The Paris\u2013Lyon HSR reduced air travel from 30% to <10% in 5 years [modal_shift_cases.txt], while the Madrid\u2013Barcelona AVE increased rail share from 12% to 65-75% after a 2h30m service [modal_shift_cases.txt]. The Tokaido Shinkansen captures 85% of the rail-air market with 3-5 minute headways [modal_shift_cases.txt]. Policy levers, such as competition policy in Italy and Spain, increased rail ridership by 30-40% [modal_shift_cases.txt].\n\nPolicy measures can further integrate HSR and aviation. France banned short-haul flights to high-speed rail alternatives under 2.5 hours [policy_levers_integration.txt], with the initial ban affecting",
+  "latency_s": 1467.115,
+  "total_tokens_generated": 1327,
+  "prompt_tokens": 5866,
+  "llm_calls": 8,
+  "docs_read": [
+    "emissions_energy_comparison.txt",
+    "door_to_door_time.txt",
+    "infrastructure_capex.txt",
+    "modal_shift_cases.txt",
+    "policy_levers_integration.txt"
+  ],
+  "valid_citations": [
+    "emissions_energy_comparison.txt",
+    "door_to_door_time.txt",
+    "infrastructure_capex.txt",
+    "modal_shift_cases.txt",
+    "policy_levers_integration.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 13,
+  "word_count": 291,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately reflects the key facts and trade-offs, with precise CO2 emissions and door-to-door time comparisons. However, it slightly misrepresents the HSR carbon debt, which is not a significant factor in the overall CO2 comparison. The summary covers most key facts but could be more concise.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately reflects the key facts and trade-offs, with precise CO2 emissions and door-to-door time comparisons. However, it slightly misrepresents the HSR carbon debt, which is not a significant factor in the overall CO2 comparison. The summary covers most key facts but could be more concise.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "energy efficiency",
+      "hits": 5
+    },
+    {
+      "tool": "search_docs",
+      "query": "door-to-door time",
+      "hits": 5
+    },
+    {
+      "tool": "search_docs",
+      "query": "infrastructure cost",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "emissions_energy_comparison.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "door_to_door_time.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "infrastructure_capex.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "modal_shift_cases.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "policy_levers_integration.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 2176
+    },
+    {
+      "node": "planner",
+      "queries": [
+        "energy efficiency",
+        "door-to-door time",
+        "infrastructure cost"
+      ],
+      "used_fallback": false,
+      "done_reason": "stop",
+      "eval_count": 74,
+      "latency_s": 75.042,
+      "output": "{\"q\": [\"Energy efficiency HSR vs aviation\", \"Door-to-door time HSR vs aviation\", \"Infrastructure cost HSR vs aviation\", \"Modal shift HSR vs aviation\", \"Policy levers HSR vs aviation\"], \"k\": [\"energy efficiency\", \"door-to-door time\", \"infrastructure cost\", \"modal shift\", \"policy levers\"]}"
+    },
+    {
+      "node": "researcher_file",
+      "file": "emissions_energy_comparison.txt",
+      "notes_kept": 5,
+      "done_reason": "stop",
+      "eval_count": 138,
+      "prompt_eval_count": 760,
+      "latency_s": 170.348,
+      "output": "- Short-haul flights emit 130 to 250 grams of CO2 per passenger-km [emissions_energy_comparison.txt]\n- HSR emits 15 to 35 grams of CO2 per passenger-km on low-carbon grids [emissions_energy_comparison.txt]\n- Construction carbon debt for HSR lines ranges from 50 to 150 tonnes CO2 per track-km [emissions_energy_comparison.txt]\n- HSR pays back construction carbon debt in 5 to 12 years with high patronage [emissions_energy_comparison.txt]\n- Load factor significantly affects HSR and aviation emissions [emissions_energy_comparison.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "door_to_door_time.txt",
+      "notes_kept": 5,
+      "done_reason": "stop",
+      "eval_count": 145,
+      "prompt_eval_count": 673,
+      "latency_s": 157.17,
+      "output": "- HSR door-to-door time includes 2-10 minutes for boarding and 30-60 minutes for ground transfer [door_to_door_time.txt]\n- Air travel door-to-door time is 3.5 to 4.2 hours for 500-kilometer flights [door_to_door_time.txt]\n- HSR matches or beats aviation door-to-door on 250 to 700-kilometer corridors [door_to_door_time.txt]\n- Aviation regains time advantage beyond 800 to 1,000 kilometers [door_to_door_time.txt]\n- HSR offers more intermediate stops, enhancing regional economic accessibility [door_to_door_time.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "infrastructure_capex.txt",
+      "notes_kept": 5,
+      "done_reason": "stop",
+      "eval_count": 127,
+      "prompt_eval_count": 662,
+      "latency_s": 133.117,
+      "output": "- HSR requires continuous grade-separated right-of-way, signaling, and traction substations [infrastructure_capex.txt]\n- Spain's AVE and China's HSR lines cost $15 to $25 million per kilometer [infrastructure_capex.txt]\n- Anglo-American HSR projects cost $80 to $150+ million per kilometer [infrastructure_capex.txt]\n- Only dense corridors like Tokyo\u2013Osaka and Paris\u2013Lyon fully recover costs from ticket revenue [infrastructure_capex.txt]\n- Scope creep can double or triple HSR project budgets [infrastructure_capex.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "modal_shift_cases.txt",
+      "notes_kept": 4,
+      "done_reason": "stop",
+      "eval_count": 123,
+      "prompt_eval_count": 675,
+      "latency_s": 131.689,
+      "output": "- Paris\u2013Lyon HSR reduced air travel from 30% to <10% in 5 years [modal_shift_cases.txt]\n- Madrid\u2013Barcelona AVE increased rail share from 12% to 65-75% after 2h30m service [modal_shift_cases.txt]\n- Tokaido Shinkansen captures 85% of rail-air market with 3-5min headways [modal_shift_cases.txt]\n- Competition policy in Italy and Spain increased rail ridership by 30-40% [modal_shift_cases.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "policy_levers_integration.txt",
+      "notes_kept": 6,
+      "done_reason": "stop",
+      "eval_count": 147,
+      "prompt_eval_count": 612,
+      "latency_s": 161.887,
+      "output": "- France banned short-haul flights to high-speed rail alternatives under 2.5 hours [policy_levers_integration.txt]\n- Initial ban affected only a few routes, exempting Charles de Gaulle hub flights [policy_levers_integration.txt]\n- Direct air-rail hubs protect passengers and free runway slots [policy_levers_integration.txt]\n- Aviation fuel enjoys tax exemptions, while rail faces higher costs [policy_levers_integration.txt]\n- Carbon pricing and track-access fee reductions can narrow fare gap [policy_levers_integration.txt]\n- Seamless ticketing and baggage handling improve air-rail substitution [policy_levers_integration.txt]\n- Slot reallocation policies ensure freed slots are not refilled by rivals [policy_levers_integration.txt]"
+    },
+    {
+      "node": "merge",
+      "llm_call": false,
+      "notes": 25,
+      "files_with_notes": 5,
+      "output": "- Short-haul flights emit 130 to 250 grams of CO2 per passenger-km [emissions_energy_comparison.txt]\n- HSR emits 15 to 35 grams of CO2 per passenger-km on low-carbon grids [emissions_energy_comparison.txt]\n- Construction carbon debt for HSR lines ranges from 50 to 150 tonnes CO2 per track-km [emissions_energy_comparison.txt]\n- HSR pays back construction carbon debt in 5 to 12 years with high patronage [emissions_energy_comparison.txt]\n- Load factor significantly affects HSR and aviation emissions [emissions_energy_comparison.txt]\n- HSR door-to-door time includes 2-10 minutes for boarding and 30-60 minutes for ground transfer [door_to_door_time.txt]\n- Air travel door-to-door time is 3.5 to 4.2 hours for 500-kilometer flights [door_to_door_time.txt]\n- HSR matches or beats aviation door-to-door on 250 to 700-kilometer corridors [door_to_door_time.txt]\n- Aviation regains time advantage beyond 800 to 1,000 kilometers [door_to_door_time.txt]\n- HSR offers more intermediate stops, enhancing regional economic accessibility [door_to_door_time.txt]\n- HSR requires continuous grade-separated right-of-way, signaling, and traction substations [infrastructure_capex.txt]\n- Spain's AVE and China's HSR lines cost $15 to $25 million per kilometer [infrastructure_capex.txt]\n- Anglo-American HSR projects cost $80 to $150+ million per kilometer [infrastructure_capex.txt]\n- Only dense corridors like Tokyo\u2013Osaka and Paris\u2013Lyon fully recover costs from ticket revenue [infrastructure_capex.txt]\n- Scope creep can double or triple HSR project budgets [infrastructure_capex.txt]\n- Paris\u2013Lyon HSR reduced air travel from 30% to <10% in 5 years [modal_shift_cases.txt]\n- Madrid\u2013Barcelona AVE increased rail share from 12% to 65-75% after 2h30m service [modal_shift_cases.txt]\n- Tokaido Shinkansen captures 85% of rail-air market with 3-5min headways [modal_shift_cases.txt]\n- Competition policy in Italy and Spain increased rail ridership by 30-40% [modal_shift_cases.txt]\n- France banned short-haul flights to high-speed rail alternatives under 2.5 hours [policy_levers_integration.txt]\n- Initial ban affected only a few routes, exempting Charles de Gaulle hub flights [policy_levers_integration.txt]\n- Direct air-rail hubs protect passengers and free runway slots [policy_levers_integration.txt]\n- Aviation fuel enjoys tax exemptions, while rail faces higher costs [policy_levers_integration.txt]\n- Carbon pricing and track-access fee reductions can narrow fare gap [policy_levers_integration.txt]\n- Seamless ticketing and baggage handling improve air-rail substitution [policy_levers_integration.txt]"
+    },
+    {
+      "node": "writer",
+      "revision": 0,
+      "chars": 2176,
+      "done_reason": "length",
+      "eval_count": 550,
+      "latency_s": 587.013,
+      "output": "High-speed rail (HSR) and short-haul commercial aviation are increasingly being compared for their environmental and economic impacts. HSR emits 15 to 35 grams of CO2 per passenger-km on low-carbon grids, compared to 130 to 250 grams per passenger-km for short-haul flights [emissions_energy_comparison.txt]. However, HSR construction can have a significant carbon debt, ranging from 50 to 150 tonnes CO2 per track-km, which is paid back in 5 to 12 years with high patronage [emissions_energy_comparison.txt].\n\nDoor-to-door travel times are another critical factor. HSR offers competitive times on 250 to 700-kilometer corridors, with door-to-door times including 2-10 minutes for boarding and 30-60 minutes for ground transfer [door_to_door_time.txt]. In contrast, short-haul flights take 3.5 to 4.2 hours for 500-kilometer flights [door_to_door_time.txt]. Beyond 800 to 1,000 kilometers, aviation regains a time advantage [door_to_door_time.txt]. HSR also offers more intermediate stops, enhancing regional economic accessibility [door_to_door_time.txt].\n\nInfrastructure capital costs are higher for HSR. Spain's AVE and China's HSR lines cost $15 to $25 million per kilometer, while Anglo-American projects can cost $80 to $150+ million per kilometer [infrastructure_capex.txt]. Only dense corridors like Tokyo\u2013Osaka and Paris\u2013Lyon fully recover costs from ticket revenue, and scope creep can double or triple HSR project budgets [infrastructure_capex.txt].\n\nModal shift evidence shows that HSR can significantly reduce air travel. The Paris\u2013Lyon HSR reduced air travel from 30% to <10% in 5 years [modal_shift_cases.txt], while the Madrid\u2013Barcelona AVE increased rail share from 12% to 65-75% after a 2h30m service [modal_shift_cases.txt]. The Tokaido Shinkansen captures 85% of the rail-air market with 3-5 minute headways [modal_shift_cases.txt]. Policy levers, such as competition policy in Italy and Spain, increased rail ridership by 30-40% [modal_shift_cases.txt].\n\nPolicy measures can further integrate HSR and aviation. France banned short-haul flights to high-speed rail alternatives under 2.5 hours [policy_levers_integration.txt], with the initial ban affecting"
+    },
+    {
+      "node": "critic",
+      "verdict": "APPROVED",
+      "issues": [],
+      "feedback": "",
+      "done_reason": "stop",
+      "eval_count": 23,
+      "latency_s": 50.787,
+      "output": "{\n  \"verdict\": \"APPROVED\",\n  \"issues\": [],\n  \"feedback\": \"\"\n}"
+    }
+  ]
+}

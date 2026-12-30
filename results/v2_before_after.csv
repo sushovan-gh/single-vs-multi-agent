@@ -1,0 +1,4 @@
+arm,architecture,n_topics,avg_quality,avg_latency_s,avg_tokens,avg_llm_calls,success_rate_pct
+v1 single,single,6,9.67,711.97,451.5,6.17,100.0
+v1 multi,multi,6,3.67,993.86,521.7,2,16.7
+v2 multi,multi_v2,6,10.0,1518.19,1179.7,8,100.0

@@ -1,0 +1,169 @@
+{
+  "topic_id": "topic_15",
+  "topic_title": "Open-Weight Local LLM Quantization & Inference",
+  "architecture": "multi_v2",
+  "summary": "Post-training quantization techniques, such as GGUF K-quants and Adaptive Weight Quantization (AWQ), significantly reduce memory usage and improve inference performance in local Large Language Models (LLMs). GGUF K-quants, like Q4_K_M, offer near-lossless FP16 quality with a memory footprint of approximately 4.7 GB, while AWQ enhances 4-bit accuracy by focusing on salient weight channels. FP8 quantization on NVIDIA GPUs with vLLM or TensorRT-LLM enables hardware-accelerated dequantization for high throughput. However, Q4_K_M introduces a 0.05 to 0.25 perplexity point increase over FP16 [gguf_kquants_awq.txt, perplexity_vs_task_accuracy.txt].\n\nKey memory-bandwidth bottlenecks during inference include KV-cache growth and the generation of one token at a time, which limits the model's performance. Theoretical maximum tokens per second can be calculated by dividing the effective memory bandwidth by the model size in bytes [memory_bandwidth_decode.txt]. For instance, 4-bit quantization reduces a 7B model from 14 GB to ~4.7 GB, lifting the bandwidth ceiling to ~9\u201310 tokens/sec on CPU. Unified-memory architectures like Apple Silicon M-series chips can decode large models at interactive speeds without discrete VRAM limits [memory_bandwidth_decode.txt].\n\nLocal CPU serving handles single-user scenarios well but struggles under concurrency, while GPUs like the RTX 4090 can generate 80 to 140 tokens/sec at concurrency 1 and up to 1,500 to 3,000 tokens/sec with batching 25 to 50 users [cpu_vs_gpu_serving_economics.txt]. Self-hosted models cost $0.08 to $0.15 per million tokens at high utilization, making GPU serving more economical for high concurrency [cpu_vs_gpu_serving_economics.txt].\n\nThese findings highlight the trade-offs between memory usage, accuracy, and serving economics in local LLM inference, with quantization and caching strategies playing crucial roles in optimizing performance [kv_cache_context_limits.txt, memory_bandwidth_decode.txt, cpu_vs_gpu_serving_economics.txt].",
+  "latency_s": 1776.748,
+  "total_tokens_generated": 1228,
+  "prompt_tokens": 5798,
+  "llm_calls": 8,
+  "docs_read": [
+    "gguf_kquants_awq.txt",
+    "perplexity_vs_task_accuracy.txt",
+    "kv_cache_context_limits.txt",
+    "memory_bandwidth_decode.txt",
+    "cpu_vs_gpu_serving_economics.txt"
+  ],
+  "valid_citations": [
+    "gguf_kquants_awq.txt",
+    "perplexity_vs_task_accuracy.txt",
+    "memory_bandwidth_decode.txt",
+    "cpu_vs_gpu_serving_economics.txt",
+    "kv_cache_context_limits.txt"
+  ],
+  "invalid_citations": [],
+  "total_citation_mentions": 9,
+  "word_count": 258,
+  "success": true,
+  "failure_reasons": [],
+  "used_write_summary_tool": true,
+  "revisions": 0,
+  "error": null,
+  "judge": {
+    "overall": 10.0,
+    "faithfulness": 4.0,
+    "citation_accuracy": 3.0,
+    "coverage": 3.0,
+    "rationale": "The summary accurately reflects the key facts and trade-offs, with minor imprecision in the perplexity increase claim. Citations are mostly accurate but some are missing. Coverage is good but could be more detailed.",
+    "raw_output": "{\n  \"faithfulness\": 4,\n  \"citation_accuracy\": 3,\n  \"coverage\": 3,\n  \"overall\": 10,\n  \"rationale\": \"The summary accurately reflects the key facts and trade-offs, with minor imprecision in the perplexity increase claim. Citations are mostly accurate but some are missing. Coverage is good but could be more detailed.\"\n}"
+  },
+  "trace": [
+    {
+      "tool": "search_docs",
+      "query": "quantization GGUF",
+      "hits": 5
+    },
+    {
+      "tool": "search_docs",
+      "query": "inference performance GPU CPU",
+      "hits": 5
+    },
+    {
+      "tool": "read_doc",
+      "filename": "gguf_kquants_awq.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "perplexity_vs_task_accuracy.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "kv_cache_context_limits.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "memory_bandwidth_decode.txt",
+      "ok": true
+    },
+    {
+      "tool": "read_doc",
+      "filename": "cpu_vs_gpu_serving_economics.txt",
+      "ok": true
+    },
+    {
+      "tool": "write_summary",
+      "chars": 2005
+    },
+    {
+      "node": "planner",
+      "queries": [
+        "quantization GGUF",
+        "inference performance GPU CPU"
+      ],
+      "used_fallback": false,
+      "done_reason": "stop",
+      "eval_count": 43,
+      "latency_s": 49.78,
+      "output": "{\"q\": [\"Post-training quantization impact on LLM memory usage\", \"Inference performance trade-offs between GPU and CPU\"], \"k\": [\"quantization GGUF\", \"inference performance GPU CPU\"]}"
+    },
+    {
+      "node": "researcher_file",
+      "file": "gguf_kquants_awq.txt",
+      "notes_kept": 5,
+      "done_reason": "stop",
+      "eval_count": 189,
+      "prompt_eval_count": 657,
+      "latency_s": 273.824,
+      "output": "- Post-training quantization reduces memory usage by compressing weights into 8-bit, 4-bit, or lower-bit integers [gguf_kquants_awq.txt]\n- GGUF K-quants like Q4_K_M and Q5_K_M use per-block double-quantized scales and mixed precision for sensitive layers [gguf_kquants_awq.txt]\n- Q4_K_M is the de facto standard for local serving, offering near-lossless FP16 quality at ~4.7 GB memory [gguf_kquants_awq.txt]\n- AWQ improves GPU 4-bit accuracy by focusing on salient weight channels, preserving accuracy without mixed-precision hardware [gguf_kquants_awq.txt]\n- FP8 quantization on NVIDIA GPUs with vLLM or TensorRT-LLM enables hardware-accelerated dequantization for high throughput [gguf_kquants_awq.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "perplexity_vs_task_accuracy.txt",
+      "notes_kept": 4,
+      "done_reason": "stop",
+      "eval_count": 118,
+      "prompt_eval_count": 622,
+      "latency_s": 233.796,
+      "output": "- Q4_K_M adds 0.05 to 0.25 perplexity points over FP16 [perplexity_vs_task_accuracy.txt]\n- Q3_K_M and Q2_K models emit malformed JSON and hallucinate tool names [perplexity_vs_task_accuracy.txt]\n- 70B quantized to 4-bit outperforms unquantized FP16 8B on reasoning benchmarks [perplexity_vs_task_accuracy.txt]\n- Low temperature and grammar constraints help with formatting but not semantic errors [perplexity_vs_task_accuracy.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "kv_cache_context_limits.txt",
+      "notes_kept": 4,
+      "done_reason": "stop",
+      "eval_count": 103,
+      "prompt_eval_count": 642,
+      "latency_s": 84.584,
+      "output": "- KV-cache reduces memory usage by 4x to 8x with GQA [kv_cache_context_limits.txt]\n- Long-context inference on CPU can take 60 to 180 seconds for 16,000 tokens [kv_cache_context_limits.txt]\n- PagedAttention, prefix caching, and quantization help fit more requests [kv_cache_context_limits.txt]\n- FlashAttention reduces attention memory from O(N^2) to O(N) [kv_cache_context_limits.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "memory_bandwidth_decode.txt",
+      "notes_kept": 5,
+      "done_reason": "stop",
+      "eval_count": 156,
+      "prompt_eval_count": 639,
+      "latency_s": 164.241,
+      "output": "- During decode, the model generates one token at a time, making it memory-bandwidth limited [memory_bandwidth_decode.txt]\n- Theoretical max tokens/sec equals effective memory bandwidth divided by model size in bytes [memory_bandwidth_decode.txt]\n- 4-bit quantization reduces a 7B model from 14 GB to ~4.7 GB, lifting bandwidth ceiling to ~9\u201310 tokens/sec on CPU [memory_bandwidth_decode.txt]\n- Unified-memory architectures like Apple Silicon M-series chips decode large models at interactive speeds without discrete VRAM limits [memory_bandwidth_decode.txt]\n- Spreading an Ollama or llama.cpp process across two CPU sockets can slow decode down due to cross-socket interconnect latency [memory_bandwidth_decode.txt]"
+    },
+    {
+      "node": "researcher_file",
+      "file": "cpu_vs_gpu_serving_economics.txt",
+      "notes_kept": 4,
+      "done_reason": "stop",
+      "eval_count": 133,
+      "prompt_eval_count": 682,
+      "latency_s": 131.155,
+      "output": "- CPU serving handles single-user scenarios well, but fails under concurrency [cpu_vs_gpu_serving_economics.txt]\n- RTX 4090 GPU can generate 80 to 140 tokens/sec at concurrency 1 [cpu_vs_gpu_serving_economics.txt]\n- Batching 25 to 50 users can push GPU throughput to 1,500 to 3,000 tokens/sec [cpu_vs_gpu_serving_economics.txt]\n- Self-hosted models cost $0.08 to $0.15 per million tokens at high utilization [cpu_vs_gpu_serving_economics.txt]"
+    },
+    {
+      "node": "merge",
+      "llm_call": false,
+      "notes": 22,
+      "files_with_notes": 5,
+      "output": "- Post-training quantization reduces memory usage by compressing weights into 8-bit, 4-bit, or lower-bit integers [gguf_kquants_awq.txt]\n- GGUF K-quants like Q4_K_M and Q5_K_M use per-block double-quantized scales and mixed precision for sensitive layers [gguf_kquants_awq.txt]\n- Q4_K_M is the de facto standard for local serving, offering near-lossless FP16 quality at ~4.7 GB memory [gguf_kquants_awq.txt]\n- AWQ improves GPU 4-bit accuracy by focusing on salient weight channels, preserving accuracy without mixed-precision hardware [gguf_kquants_awq.txt]\n- FP8 quantization on NVIDIA GPUs with vLLM or TensorRT-LLM enables hardware-accelerated dequantization for high throughput [gguf_kquants_awq.txt]\n- Q4_K_M adds 0.05 to 0.25 perplexity points over FP16 [perplexity_vs_task_accuracy.txt]\n- Q3_K_M and Q2_K models emit malformed JSON and hallucinate tool names [perplexity_vs_task_accuracy.txt]\n- 70B quantized to 4-bit outperforms unquantized FP16 8B on reasoning benchmarks [perplexity_vs_task_accuracy.txt]\n- Low temperature and grammar constraints help with formatting but not semantic errors [perplexity_vs_task_accuracy.txt]\n- KV-cache reduces memory usage by 4x to 8x with GQA [kv_cache_context_limits.txt]\n- Long-context inference on CPU can take 60 to 180 seconds for 16,000 tokens [kv_cache_context_limits.txt]\n- PagedAttention, prefix caching, and quantization help fit more requests [kv_cache_context_limits.txt]\n- FlashAttention reduces attention memory from O(N^2) to O(N) [kv_cache_context_limits.txt]\n- During decode, the model generates one token at a time, making it memory-bandwidth limited [memory_bandwidth_decode.txt]\n- Theoretical max tokens/sec equals effective memory bandwidth divided by model size in bytes [memory_bandwidth_decode.txt]\n- 4-bit quantization reduces a 7B model from 14 GB to ~4.7 GB, lifting bandwidth ceiling to ~9\u201310 tokens/sec on CPU [memory_bandwidth_decode.txt]\n- Unified-memory architectures like Apple Silicon M-series chips decode large models at interactive speeds without discrete VRAM limits [memory_bandwidth_decode.txt]\n- Spreading an Ollama or llama.cpp process across two CPU sockets can slow decode down due to cross-socket interconnect latency [memory_bandwidth_decode.txt]\n- CPU serving handles single-user scenarios well, but fails under concurrency [cpu_vs_gpu_serving_economics.txt]\n- RTX 4090 GPU can generate 80 to 140 tokens/sec at concurrency 1 [cpu_vs_gpu_serving_economics.txt]\n- Batching 25 to 50 users can push GPU throughput to 1,500 to 3,000 tokens/sec [cpu_vs_gpu_serving_economics.txt]\n- Self-hosted models cost $0.08 to $0.15 per million tokens at high utilization [cpu_vs_gpu_serving_economics.txt]"
+    },
+    {
+      "node": "writer",
+      "revision": 0,
+      "chars": 2005,
+      "done_reason": "stop",
+      "eval_count": 463,
+      "latency_s": 795.863,
+      "output": "Post-training quantization techniques, such as GGUF K-quants and Adaptive Weight Quantization (AWQ), significantly reduce memory usage and improve inference performance in local Large Language Models (LLMs). GGUF K-quants, like Q4_K_M, offer near-lossless FP16 quality with a memory footprint of approximately 4.7 GB, while AWQ enhances 4-bit accuracy by focusing on salient weight channels. FP8 quantization on NVIDIA GPUs with vLLM or TensorRT-LLM enables hardware-accelerated dequantization for high throughput. However, Q4_K_M introduces a 0.05 to 0.25 perplexity point increase over FP16 [gguf_kquants_awq.txt, perplexity_vs_task_accuracy.txt].\n\nKey memory-bandwidth bottlenecks during inference include KV-cache growth and the generation of one token at a time, which limits the model's performance. Theoretical maximum tokens per second can be calculated by dividing the effective memory bandwidth by the model size in bytes [memory_bandwidth_decode.txt]. For instance, 4-bit quantization reduces a 7B model from 14 GB to ~4.7 GB, lifting the bandwidth ceiling to ~9\u201310 tokens/sec on CPU. Unified-memory architectures like Apple Silicon M-series chips can decode large models at interactive speeds without discrete VRAM limits [memory_bandwidth_decode.txt].\n\nLocal CPU serving handles single-user scenarios well but struggles under concurrency, while GPUs like the RTX 4090 can generate 80 to 140 tokens/sec at concurrency 1 and up to 1,500 to 3,000 tokens/sec with batching 25 to 50 users [cpu_vs_gpu_serving_economics.txt]. Self-hosted models cost $0.08 to $0.15 per million tokens at high utilization, making GPU serving more economical for high concurrency [cpu_vs_gpu_serving_economics.txt].\n\nThese findings highlight the trade-offs between memory usage, accuracy, and serving economics in local LLM inference, with quantization and caching strategies playing crucial roles in optimizing performance [kv_cache_context_limits.txt, memory_bandwidth_decode.txt, cpu_vs_gpu_serving_economics.txt]."
+    },
+    {
+      "node": "critic",
+      "verdict": "APPROVED",
+      "issues": [],
+      "feedback": "",
+      "done_reason": "stop",
+      "eval_count": 23,
+      "latency_s": 43.336,
+      "output": "{\n  \"verdict\": \"APPROVED\",\n  \"issues\": [],\n  \"feedback\": \"\"\n}"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+topic_id,arm,quality_score,latency_s,total_tokens_generated,llm_calls,success,valid_citations_count,word_count,planner_done_reason,researcher_calls,researcher_truncated,max_call_latency_s,calls_over_600s,critic_verdicts,failure_reasons
+topic_02,v1 single,10.0,644.665,308,6,True,4,94,,0,0,0.0,0,,
+topic_03,v1 single,10.0,1004.137,665,7,True,4,105,,0,0,0.0,0,,
+topic_04,v1 single,10.0,612.964,450,6,True,5,159,,0,0,0.0,0,,
+topic_06,v1 single,10.0,626.868,401,7,True,5,147,,0,0,0.0,0,,
+topic_11,v1 single,8.0,716.747,405,6,True,4,144,,0,0,0.0,0,,
+topic_15,v1 single,10.0,666.433,480,5,True,4,192,,0,0,0.0,0,,
+topic_02,v1 multi,1.0,952.124,160,1,False,0,0,,0,0,0.0,0,,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_03,v1 multi,10.0,1178.507,1245,4,True,5,370,length,1,1,532.9,0,APPROVED,
+topic_04,v1 multi,1.0,768.478,160,1,False,0,0,,0,0,0.0,0,,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_06,v1 multi,1.0,969.042,160,1,False,0,0,,0,0,0.0,0,,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_11,v1 multi,1.0,828.374,160,1,False,0,0,,0,0,0.0,0,,runtime_error: ReadTimeout: timed out; too_short (0 words < 80); insufficient_valid_citations (0 < 3)
+topic_15,v1 multi,8.0,1266.642,1245,4,False,0,340,length,1,1,542.9,0,APPROVED,insufficient_valid_citations (0 < 3)
+topic_02,v2 multi,10.0,1389.856,1240,8,True,5,346,stop,5,0,560.5,0,APPROVED,
+topic_03,v2 multi,10.0,1253.993,1051,8,True,4,298,stop,5,0,505.7,0,APPROVED,
+topic_04,v2 multi,10.0,1467.115,1327,8,True,5,291,stop,5,0,587.0,0,APPROVED,
+topic_06,v2 multi,10.0,1543.619,1194,8,True,5,352,stop,5,0,738.4,1,APPROVED,
+topic_11,v2 multi,10.0,1677.832,1038,8,True,5,285,stop,5,0,648.3,1,APPROVED,
+topic_15,v2 multi,10.0,1776.748,1228,8,True,5,258,stop,5,0,795.9,1,APPROVED,
