@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/sushovan-gh/single-vs-multi-agent/actions/workflows/ci.yml)
 
+![Single vs multi-agent: in the original 15-topic CPU benchmark, single-agent quality was 7.00/10 versus 3.07/10 for multi-agent. On six retested topics, multi-agent v2 scored 10.00/10 versus 9.67/10, taking 1,518 CPU seconds versus 712.](docs/assets/hero.png)
+
 > Part of my [AI engineering portfolio](https://github.com/sushovan-gh).
 
 Same task, built twice on the exact same local 7B model (`qwen2.5:7b-instruct` via Ollama), benchmarked honestly on CPU-only hardware.
